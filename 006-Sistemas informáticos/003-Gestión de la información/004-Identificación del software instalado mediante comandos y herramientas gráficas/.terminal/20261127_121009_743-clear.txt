@@ -1,0 +1,7 @@
+Datetime: 2026-11-27T11:10:09.743Z
+Working directory: /var/www/html/tame2627dam1/006-Sistemas informáticos/003-Gestión de la información/004-Identificación del software instalado mediante comandos y herramientas gráficas
+Command: clear
+
+Result:
+josevicente@josevicenteportatil:/var/www/html/tame2627dam1/006-Sistemas informáticos/003-
+Gestión de la información/004-Identificación del software instalado mediante comandos y herramientas gráficas$ 

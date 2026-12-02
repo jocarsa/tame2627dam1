@@ -1,0 +1,8 @@
+Datetime: 2026-11-27T12:35:09.928Z
+Working directory: /var/www/html/tame2627dam1/004-Programación/013-Más Python/001-requests
+Command: python3 006-libreria\ lxml.py
+
+Result:
+Mislata
+josevicente@josevicenteportatil:/var/www/html/tame2627dam1/004-Programación/013-Más Python/001
+-requests$ 

@@ -1,0 +1,1 @@
+[{"producto":"Ba\u00f1ador","precio":14},{"producto":"Abrigo","precio":50},{"producto":"Bolso","precio":19},{"producto":"Vestido","precio":30},{"producto":"Guantes","precio":12},{"producto":"Sudadera","precio":35},{"producto":"Pantalones","precio":25},{"producto":"Bufanda","precio":15},{"producto":"Ba\u00f1ador","precio":14},{"producto":"Pijama","precio":24}]

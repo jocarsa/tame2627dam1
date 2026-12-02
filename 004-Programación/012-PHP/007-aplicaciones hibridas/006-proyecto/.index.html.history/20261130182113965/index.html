@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+  </head>
+  <body>
+    <button precio="15">Zapatillas</button>
+    <button precio="12">Camiseta</button>
+    <button precio="25">Pantalones</button>
+    <button precio="35">Sudadera</button>
+    <button precio="60">Chaqueta</button>
+    <button precio="8">Calcetines</button>
+    <button precio="10">Gorra</button>
+    <button precio="20">Mochila</button>
+    <button precio="18">Cinturón</button>
+    <button precio="15">Bufanda</button>
+    <button precio="12">Guantes</button>
+    <button precio="30">Vestido</button>
+    <button precio="22">Falda</button>
+    <button precio="28">Camisa</button>
+    <button precio="45">Botas</button>
+    <button precio="16">Sandalias</button>
+    <button precio="24">Pijama</button>
+    <button precio="14">Bañador</button>
+    <button precio="50">Abrigo</button>
+    <button precio="19">Bolso</button>
+    <div id="total">
+    </div>
+    <div id="comprar">Comprar!!!</div>
+  	<script>
+      // La lista no es de los botones, sino que la lista es tu carrito de compra
+      // Carrito es un array vacio en la memoria del sistema
+      let carrito = [];	// Imagina que entras en el super y coges un carrito vacio
+      // E inicializo el total a cero
+      let total = 0;
+      // Salida es el elemento HTML visual en la pantalla donde vamos a pintar
+      let salida = document.querySelector("#total")
+      // Cojo todos los botones - selector en plural
+      let botones = document.querySelectorAll("button");
+      // Cojo los botones uno a uno
+      botones.forEach(function(boton){
+      	// Cuando pulso el boton
+        boton.onclick = function(){
+          // Al total le sumo el valor del boton
+          total = total + boton.getAttribute("precio")*1
+          // Al carrito le añadimos algo
+          carrito.push({"producto":boton.textContent,"precio":boton.getAttribute("precio")*1})
+          salida.innerHTML = "" // Vacío el carrito
+          // Para cada uno de los elementos que hay en el carrito
+          carrito.forEach(function(elemento){
+          	salida.innerHTML += elemento.producto+" - "+elemento.precio+"<br>"
+          })
+          salida.innerHTML += "El total de tu pedido es de "+total+"€"
+          console.log(carrito)
+        }
+      })
+      
+      // Primero cojo el boton de comprar
+      let boton_comprar = document.querySelector("#comprar")
+      boton_comprar.onclick = function(){
+      	fetch("api.php")
+      }
+      
+    </script>
+  </body>
+</html>

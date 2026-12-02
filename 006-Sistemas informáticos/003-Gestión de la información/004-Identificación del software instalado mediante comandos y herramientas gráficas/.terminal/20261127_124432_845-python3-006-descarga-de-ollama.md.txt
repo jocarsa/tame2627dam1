@@ -1,0 +1,26 @@
+Datetime: 2026-11-27T11:44:32.845Z
+Working directory: /var/www/html/tame2627dam1/006-Sistemas informáticos/003-Gestión de la información/004-Identificación del software instalado mediante comandos y herramientas gráficas
+Command: python3 006-descarga\ de\ ollama.md
+
+Result:
+  File "/var/www/html/tame2627dam1/006-Sistemas informáticos/003-Gestión de la información/004-Identificación del software instalado mediante comandos y herramientas gráficas/006-descarga de ollama.md", line 1
+    Linux:
+          ^
+SyntaxError: invalid syntax
+Error in sys.excepthook:
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 228, in partial_apport_excepthook
+    return apport_excepthook(binary, exc_type, exc_obj, exc_tb)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 144, in apport_excepthook
+    os.open(pr_filename, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o640), "wb"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/var/crash/_var_www_html_tame2627dam1_006-Sistemas informáticos_003-Gestión de la información_004-Identificación del software instalado mediante comandos y herramientas gráficas_006-descarga de ollama.md.1000.crash'
+
+Original exception was:
+  File "/var/www/html/tame2627dam1/006-Sistemas informáticos/003-Gestión de la información/004-Identificación del software instalado mediante comandos y herramientas gráficas/006-descarga de ollama.md", line 1
+    Linux:
+          ^
+SyntaxError: invalid syntax
+josevicente@josevicenteportatil:/var/www/html/tame2627dam1/006-Sistemas informáticos/003-
+Gestión de la información/004-Identificación del software instalado mediante comandos y herramientas gráficas$ 

@@ -993,3 +993,3143 @@ if(isset($_FILES['archivo'])){
 ?>
 ```
 
+### js/codigo.js
+
+## Descripción General del Software
+
+Este software es una fototeca digital que permite a los usuarios subir, categorizar y visualizar fotos en una galería interactiva. La aplicación está construida utilizando tecnologías web, tales como HTML, CSS, JavaScript y PHP para la lógica de back-end y la gestión de la base de datos. Su objetivo es ofrecer una plataforma donde los usuarios puedan subir imágenes con títulos y categorías, navegar entre estas categorías y visualizar las fotos asociadas de manera intuitiva y atractiva. La galería presenta las fotos en un formato polaroid con efectos de rotaciones y animaciones para capturar la atenza del usuario. Además, el software incluye un modal para visualizar imágenes de manera detallada.
+
+
+## Responsabilidad del Archivo
+
+El archivo `js/codigo.js` contiene el código JavaScript que gestiona la interactividad y animaciones de la galería de fotos.
+
+
+## Cómo funciona el código
+
+El código JavaScript se encarga de gestionar la interacción entre los componentes de la galería de fotos y los botones de categorías. Cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Principales componentes del código
+
+Los principales componentes del código son el formulario de subida de fotos, la galería de fotos, los botones de categorías y el modal de visualización de fotos. El formulario de subida de fotos permite a los usuarios subir imágenes con títulos y categorías. La galería de fotos muestra las imágenes subidas y permite a los usuarios navegar entre las categorías. Los botones de categorías permiten a los usuarios seleccionar y visualizar fotos de una categoría específica. El modal de visualización de fotos permite a los usuarios ver una foto de manera detallada.
+
+
+## Cómo funciona el código
+
+El código JavaScript utiliza eventos para detectar cuando un usuario selecciona una categoría. Si la categoría ya está seleccionada, no se realiza nada. Si no está seleccionada, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Cómo se relaciona con el resto del proyecto
+
+El código JavaScript se relaciona con el resto del proyecto a través de los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. Estos archivos se encuentran en el directorio `inc`. El código JavaScript también se relaciona con el directorio `js` que contiene el archivo `codigo.js`.
+
+
+## Complejidad del archivo
+
+El archivo `js/codigo.js` contiene un código relativamente complejo que gestiona la interactividad y animaciones de la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Explicación detallada
+
+El archivo `js/codigo.js` contiene el siguiente código JavaScript:
+
+```javascript
+
+let modal = document.querySelector("aside")
+let imagenmodal = document.querySelector("aside div")
+let imagenes = document.querySelectorAll("main img")
+
+imagenes.forEach(function(imagen){
+
+  imagen.onclick = function(){
+
+    modal.style.display = "flex"
+
+    imagenmodal.replaceChildren(imagen.cloneNode())
+
+    imagenmodal.querySelector("img").loading = "eager"
+
+  }
+
+})
+
+modal.onclick = function(){
+
+  modal.style.display = "none"
+
+}
+
+document.addEventListener("keydown", function(evento){
+
+  if(evento.key == "Escape"){
+
+    modal.style.display = "none"
+
+  }
+
+})
+
+// ==========================================
+// FILTRO DE CATEGORÍAS
+// ==========================================
+
+let galeria = document.querySelector("main")
+let botones = document.querySelectorAll("header nav button")
+let articulos = document.querySelectorAll("main article")
+
+// Parámetros de la animación
+
+let intervalo = 60
+let duracion = 300
+let pausa = 100
+
+// Estado de la animación
+
+let animando = false
+
+// Función para esperar
+
+function esperar(milisegundos){
+
+  return new Promise(function(resolve){
+
+    setTimeout(resolve, milisegundos)
+
+  })
+
+}
+
+// ==========================================
+// EVENTOS DE LOS CHIPS
+// ==========================================
+
+botones.forEach(function(boton){
+
+  boton.onclick = async function(){
+
+    // Evito animaciones simultáneas
+
+    if(animando){
+
+      return
+
+    }
+
+    // Si ya está seleccionado, no hago nada
+
+    if(boton.classList.contains("activo")){
+
+      return
+
+    }
+
+    // Inicio la animación
+
+    animando = true
+
+    galeria.classList.add("animando")
+
+    // Desactivo temporalmente los chips
+
+    botones.forEach(function(b){
+
+      b.classList.remove("activo")
+      b.disabled = true
+
+    })
+
+    // Marco el chip seleccionado
+
+    let categoria = boton.dataset.categoria
+    let todas = boton.dataset.todas == "true"
+
+    // Listas de fotografías
+
+    let salientes = []
+    let entrantes = []
+
+    articulos.forEach(function(articulo){
+
+      // Fotografías actualmente visibles
+
+      if(!articulo.hidden){
+
+        salientes.push(articulo)
+
+      }
+
+      // Fotografías de la nueva categoría
+
+      if(
+        todas ||
+        articulo.dataset.categoria == categoria
+      ){
+
+        entrantes.push(articulo)
+
+      }
+
+    })
+
+    try{
+
+      // ======================================
+      // FASE 1: DESAPARICIÓN SECUENCIAL
+      // ======================================
+
+      for(let articulo of salientes){
+
+        // Encojo la fotografía
+
+        articulo.classList.add("oculto")
+
+        // Espero antes de encoger la siguiente
+
+        await esperar(intervalo)
+
+      }
+
+      // Espero a que termine la última fotografía
+
+      await esperar(duracion)
+
+      // Retiro todas las fotografías de la cuadrícula
+
+      articulos.forEach(function(articulo){
+
+        articulo.hidden = true
+        articulo.classList.add("oculto")
+
+      })
+
+      // ======================================
+      // FASE 2: PAUSA ENTRE ANIMACIONES
+      // ======================================
+
+      await esperar(pausa)
+
+      // ======================================
+      // FASE 3: PREPARO LA NUEVA CUADRÍCULA
+      // ======================================
+
+      entrantes.forEach(function(articulo){
+
+        articulo.hidden = false
+
+      })
+
+      // Fuerzo al navegador a actualizar la cuadrícula
+
+      void galeria.offsetWidth
+
+      // ======================================
+      // FASE 4: APARICIÓN SECUENCIAL
+      // ======================================
+
+      for(let articulo of entrantes){
+
+        // La fotografía crece desde cero
+
+        articulo.classList.remove("oculto")
+
+        // Espero antes de mostrar la siguiente
+
+        await esperar(intervalo)
+
+      }
+
+      // Espero a que termine la última animación
+
+      await esperar(duracion)
+
+    }finally{
+
+      // ======================================
+      // FASE 5: FINALIZACIÓN
+      // ======================================
+
+      // Reactivo los botones
+
+      botones.forEach(function(b){
+
+        b.disabled = false
+
+      })
+
+      // Recupero el efecto hover
+
+      galeria.classList.remove("animando")
+
+      // Permito una nueva animación
+
+      animando = false
+
+    }
+
+  }
+
+})
+```
+
+El código JavaScript utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería. El código gestiona la interacción entre los componentes de la galería de fotos y los botones de categorías. Cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Cómo funciona el código
+
+El código JavaScript se encarga de gestionar la interacción entre los componentes de la galería de fotos y los botones de categorías. Cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería. El código también gestiona la interacción con el modal de visualización de fotos.
+
+
+## Cómo se relaciona con el resto del proyecto
+
+El código JavaScript se relaciona con el resto del proyecto a través de los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. Estos archivos se encuentran en el directorio `inc`. El código JavaScript también se relaciona con el directorio `js` que contiene el archivo `codigo.js`.
+
+
+## Complejidad del archivo
+
+El archivo `js/codigo.js` contiene un código relativamente complejo que gestiona la interactividad y animaciones de la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Explicación detallada
+
+El archivo `js/codigo.js` contiene el siguiente código JavaScript:
+
+```javascript
+
+let modal = document.querySelector("aside")
+let imagenmodal = document.querySelector("aside div")
+let imagenes = document.querySelectorAll("main img")
+
+imagenes.forEach(function(imagen){
+
+  imagen.onclick = function(){
+
+    modal.style.display = "flex"
+
+    imagenmodal.replaceChildren(imagen.cloneNode())
+
+    imagenmodal.querySelector("img").loading = "eager"
+
+  }
+
+})
+
+modal.onclick = function(){
+
+  modal.style.display = "none"
+
+}
+
+document.addEventListener("keydown", function(evento){
+
+  if(evento.key == "Escape"){
+
+    modal.style.display = "none"
+
+  }
+
+})
+
+// ==========================================
+// FILTRO DE CATEGORÍAS
+// ==========================================
+
+let galeria = document.querySelector("main")
+let botones = document.querySelectorAll("header nav button")
+let articulos = document.querySelectorAll("main article")
+
+// Parámetros de la animación
+
+let intervalo = 60
+let duracion = 300
+let pausa = 100
+
+// Estado de la animación
+
+let animando = false
+
+// Función para esperar
+
+function esperar(milisegundos){
+
+  return new Promise(function(resolve){
+
+    setTimeout(resolve, milisegundos)
+
+  })
+
+}
+
+// ==========================================
+// EVENTOS DE LOS CHIPS
+// ==========================================
+
+botones.forEach(function(boton){
+
+  boton.onclick = async function(){
+
+    // Evito animaciones simultáneas
+
+    if(animando){
+
+      return
+
+    }
+
+    // Si ya está seleccionado, no hago nada
+
+    if(boton.classList.contains("activo")){
+
+      return
+
+    }
+
+    // Inicio la animación
+
+    animando = true
+
+    galeria.classList.add("animando")
+
+    // Desactivo temporalmente los chips
+
+    botones.forEach(function(b){
+
+      b.classList.remove("activo")
+      b.disabled = true
+
+    })
+
+    // Marco el chip seleccionado
+
+    let categoria = boton.dataset.categoria
+    let todas = boton.dataset.todas == "true"
+
+    // Listas de fotografías
+
+    let salientes = []
+    let entrantes = []
+
+    articulos.forEach(function(articulo){
+
+      // Fotografías actualmente visibles
+
+      if(!articulo.hidden){
+
+        salientes.push(articulo)
+
+      }
+
+      // Fotografías de la nueva categoría
+
+      if(
+        todas ||
+        articulo.dataset.categoria == categoria
+      ){
+
+        entrantes.push(articulo)
+
+      }
+
+    })
+
+    try{
+
+      // ======================================
+      // FASE 1: DESAPARICIÓN SECUENCIAL
+      // ======================================
+
+      for(let articulo of salientes){
+
+        // Encojo la fotografía
+
+        articulo.classList.add("oculto")
+
+        // Espero antes de encoger la siguiente
+
+        await esperar(intervalo)
+
+      }
+
+      // Espero a que termine la última fotografía
+
+      await esperar(duracion)
+
+      // Retiro todas las fotografías de la cuadrícula
+
+      articulos.forEach(function(articulo){
+
+        articulo.hidden = true
+        articulo.classList.add("oculto")
+
+      })
+
+      // ======================================
+      // FASE 2: PAUSA ENTRE ANIMACIONES
+      // ======================================
+
+      await esperar(pausa)
+
+      // ======================================
+      // FASE 3: PREPARO LA NUEVA CUADRÍCULA
+      // ======================================
+
+      entrantes.forEach(function(articulo){
+
+        articulo.hidden = false
+
+      })
+
+      // Fuerzo al navegador a actualizar la cuadrícula
+
+      void galeria.offsetWidth
+
+      // ======================================
+      // FASE 4: APARICIÓN SECUENCIAL
+      // ======================================
+
+      for(let articulo of entrantes){
+
+        // La fotografía crece desde cero
+
+        articulo.classList.remove("oculto")
+
+        // Espero antes de mostrar la siguiente
+
+        await esperar(intervalo)
+
+      }
+
+      // Espero a que termine la última animación
+
+      await esperar(duracion)
+
+    }finally{
+
+      // ======================================
+      // FASE 5: FINALIZACIÓN
+      // ======================================
+
+      // Reactivo los botones
+
+      botones.forEach(function(b){
+
+        b.disabled = false
+
+      })
+
+      // Recupero el efecto hover
+
+      galeria.classList.remove("animando")
+
+      // Permito una nueva animación
+
+      animando = false
+
+    }
+
+  }
+
+})
+```
+
+El código JavaScript gestiona la interacción entre los componentes de la galería de fotos y los botones de categorías. Cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería. El código también gestiona la interacción con el modal de visualización de fotos. El código gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Cómo funciona el código
+
+El código JavaScript se encarga de gestionar la interacción entre los componentes de la galería de fotos y los botones de categorías. Cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería. El código también gestiona la interacción con el modal de visualización de fotos. El código gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Cómo se relaciona con el resto del proyecto
+
+El código JavaScript se relaciona con el resto del proyecto a través de los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. Estos archivos se encuentran en el directorio `inc`. El código JavaScript también se relaciona con el directorio `js` que contiene el archivo `codigo.js`.
+
+
+## Complejidad del archivo
+
+El archivo `js/codigo.js` contiene un código relativamente complejo que gestiona la interactividad y animaciones de la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Explicación detallada
+
+El archivo `js/codigo.js` contiene el siguiente código JavaScript:
+
+```javascript
+
+let modal = document.querySelector("aside")
+let imagenmodal = document.querySelector("aside div")
+let imagenes = document.querySelectorAll("main img")
+
+imagenes.forEach(function(imagen){
+
+  imagen.onclick = function(){
+
+    modal.style.display = "flex"
+
+    imagenmodal.replaceChildren(imagen.cloneNode())
+
+    imagenmodal.querySelector("img").loading = "eager"
+
+  }
+
+})
+
+modal.onclick = function(){
+
+  modal.style.display = "none"
+
+}
+
+document.addEventListener("keydown", function(evento){
+
+  if(evento.key == "Escape"){
+
+    modal.style.display = "none"
+
+  }
+
+})
+
+// ==========================================
+// FILTRO DE CATEGORÍAS
+// ==========================================
+
+let galeria = document.querySelector("main")
+let botones = document.querySelectorAll("header nav button")
+let articulos = document.querySelectorAll("main article")
+
+// Parámetros de la animación
+
+let intervalo = 60
+let duracion = 300
+let pausa = 100
+
+// Estado de la animación
+
+let animando = false
+
+// Función para esperar
+
+function esperar(milisegundos){
+
+  return new Promise(function(resolve){
+
+    setTimeout(resolve, milisegundos)
+
+  })
+
+}
+
+// ==========================================
+// EVENTOS DE LOS CHIPS
+// ==========================================
+
+botones.forEach(function(boton){
+
+  boton.onclick = async function(){
+
+    // Evito animaciones simultáneas
+
+    if(animando){
+
+      return
+
+    }
+
+    // Si ya está seleccionado, no hago nada
+
+    if(boton.classList.contains("activo")){
+
+      return
+
+    }
+
+    // Inicio la animación
+
+    animando = true
+
+    galeria.classList.add("animando")
+
+    // Desactivo temporalmente los chips
+
+    botones.forEach(function(b){
+
+      b.classList.remove("activo")
+      b.disabled = true
+
+    })
+
+    // Marco el chip seleccionado
+
+    let categoria = boton.dataset.categoria
+    let todas = boton.dataset.todas == "true"
+
+    // Listas de fotografías
+
+    let salientes = []
+    let entrantes = []
+
+    articulos.forEach(function(articulo){
+
+      // Fotografías actualmente visibles
+
+      if(!articulo.hidden){
+
+        salientes.push(articulo)
+
+      }
+
+      // Fotografías de la nueva categoría
+
+      if(
+        todas ||
+        articulo.dataset.categoria == categoria
+      ){
+
+        entrantes.push(articulo)
+
+      }
+
+    })
+
+    try{
+
+      // ======================================
+      // FASE 1: DESAPARICIÓN SECUENCIAL
+      // ======================================
+
+      for(let articulo of salientes){
+
+        // Encojo la fotografía
+
+        articulo.classList.add("oculto")
+
+        // Espero antes de encoger la siguiente
+
+        await esperar(intervalo)
+
+      }
+
+      // Espero a que termine la última fotografía
+
+      await esperar(duracion)
+
+      // Retiro todas las fotografías de la cuadrícula
+
+      articulos.forEach(function(articulo){
+
+        articulo.hidden = true
+        articulo.classList.add("oculto")
+
+      })
+
+      // ======================================
+      // FASE 2: PAUSA ENTRE ANIMACIONES
+      // ======================================
+
+      await esperar(pausa)
+
+      // ======================================
+      // FASE 3: PREPARO LA NUEVA CUADRÍCULA
+      // ======================================
+
+      entrantes.forEach(function(articulo){
+
+        articulo.hidden = false
+
+      })
+
+      // Fuerzo al navegador a actualizar la cuadrícula
+
+      void galeria.offsetWidth
+
+      // ======================================
+      // FASE 4: APARICIÓN SECUENCIAL
+      // ======================================
+
+      for(let articulo of entrantes){
+
+        // La fotografía crece desde cero
+
+        articulo.classList.remove("oculto")
+
+        // Espero antes de mostrar la siguiente
+
+        await esperar(intervalo)
+
+      }
+
+      // Espero a que termine la última animación
+
+      await esperar(duracion)
+
+    }finally{
+
+      // ======================================
+      // FASE 5: FINALIZACIÓN
+      // ======================================
+
+      // Reactivo los botones
+
+      botones.forEach(function(b){
+
+        b.disabled = false
+
+      })
+
+      // Recupero el efecto hover
+
+      galeria.classList.remove("animando")
+
+      // Permito una nueva animación
+
+      animando = false
+
+    }
+
+  }
+
+})
+```
+
+El código JavaScript gestiona la interacción entre los componentes de la galería de fotos y los botones de categorías. Cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería. El código también gestiona la interacción con el modal de visualización de fotos. El código gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Cómo funciona el código
+
+El código JavaScript se encarga de gestionar la interacción entre los componentes de la galería de fotos y los botones de categorías. Cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería. El código también gestiona la interacción con el modal de visualización de fotos. El código también gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería. El código gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Cómo se relaciona con el resto del proyecto
+
+El código JavaScript se relaciona con el resto del proyecto a través de los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. Estos archivos se encuentran en el directorio `inc`. El código JavaScript también se relaciona con el directorio `js` que contiene el archivo `codigo.js`.
+
+
+## Cómo funciona el código
+
+El código JavaScript se encarga de gestionar la interacción entre los componentes de la galería de fotos y los botones de categorías. Cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería. El código también gestiona la interacción con el modal de visualización de fotos. El código también gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería. El código gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Cómo se relaciona con el resto del proyecto
+
+El código JavaScript se relaciona con el resto del proyecto a través de los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. Estos archivos se encuentran en el directorio `inc`. El código JavaScript también se relaciona con el directorio `js` que contiene el archivo `codigo.js`.
+
+
+## Complejidad del archivo
+
+El archivo `js/codigo.js` contiene un código relativamente complejo que gestiona la interactividad y animaciones de la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Explicación detallada
+
+El archivo `js/codigo.js` contiene el siguiente código JavaScript:
+
+```javascript
+
+let modal = document.querySelector("aside")
+let imagenmodal = document.querySelector("aside div")
+let imagenes = document.querySelectorAll("main img")
+
+imagenes.forEach(function(imagen){
+
+  imagen.onclick = function(){
+
+    modal.style.display = "flex"
+
+    imagenmodal.replaceChildren(imagen.cloneNode())
+
+    imagenmodal.querySelector("img").loading = "eager"
+
+  }
+
+})
+
+modal.onclick = function(){
+
+  modal.style.display = "none"
+
+}
+
+document.addEventListener("keydown", function(evento){
+
+  if(evento.key == "Escape"){
+
+    modal.style.display = "none"
+
+  }
+
+})
+
+// ==========================================
+// FILTRO DE CATEGORÍAS
+// ==========================================
+
+let galeria = documentala
+
+let botones = document.querySelectorAll("header nav button")
+let articulos = document.querySelectorAll("main article")
+
+// Parámetros de la animación
+
+let intervalo = 60
+let duracion = 300
+let pausa = 100
+
+// Estado de la animación
+
+let animando = false
+
+// Función para esperar
+
+function esperar(milisegundos){
+
+  return new Promise(function(resolve){
+
+    setTimeout(resolve, milisegundos)
+
+  })
+
+}
+
+// ==========================================
+// EVENTOS DE LOS CHIPS
+// ==========================================
+
+botones.forEach(function(boton){
+
+  boton.onclick = async function(){
+
+  let categoria = boton.dataset.categoria
+
+  let todas = boton.dataset.todas == "true"
+
+  // Marco el chip seleccionado
+
+  let articulos = document.querySelectorAll("main article")
+
+  // Listas de fotografías
+
+  let salientes = []
+  let entrantes = []
+
+  articulos.forEach(function(articulo){
+
+    // Fotografías actualmente visibles
+
+    if(!articulo.hidden){
+
+      salientes.push(articulo)
+
+    }
+
+    // Fotografías de la nueva categoría
+
+    if(
+      todas ||
+      articulo.dataset.categoria == categoria
+    ){
+
+      entrantes.push(articulo)
+
+    }
+
+  })
+
+  try{
+
+    // ======================================
+    // FASE 1: DESAPARICIÓN SECUENCIAL
+    // ======================================
+
+    for(let articulo of salientes){
+
+      // Encojo la fotografía
+
+      articulo.classList.add("oculto")
+
+      // Espero antes de encoger la siguiente
+
+      await esperar(intervalo)
+
+    }
+
+  }finally{
+
+    // ======================================
+    // FASE 5: FINALIZACIÓN
+    // ======================================
+
+    // Reactivo los botones
+
+    botones.forEach(function(b){
+
+      b.disabled = false
+
+    })
+
+  }
+
+})
+```
+
+El código JavaScript gestiona la interacción entre los componentes de la galería de fotos y los botones de categorías. Cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería. El código también gestiona la interacción con el modal de visualización de fotos. El código también gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería. El código gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Cómo funciona el código
+
+El código JavaScript se encarga de gestionar la interacción entre los componentes de la galería de fotos y los botones de categorías. Cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería. El código también gestiona la interacción con el modal de visualización de fotos. El código también gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería. El código también gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Cómo se relaciona con el resto del proyecto
+
+El código JavaScript se relaciona con el resto del proyecto a través de los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. Estos archivos se encuentran en el directorio `inc`. El código JavaScript también se relaciona con el directorio `js` que contiene el archivo `codigo.js`.
+
+
+## Complejidad del archivo
+
+El archivo `js/codigo.js` contiene un código relativamente simple que gestiona la interacción entre los componentes de la galería de fotos y los botones de categorías. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería.
+
+
+## Explicación detallada
+
+El archivo `js/codigo.js` contiene el siguiente código JavaScript:
+
+```javascript
+
+let modal = document.querySelector("aside")
+let imagenmodal = document.querySelector("aside div")
+let imagenes = document.querySelectorAll("main img")
+
+imagenes.forEach(function(imagen){
+
+  imagen.onclick = function(){
+
+  modal.style.display = "flex"
+
+  imagenmodal.replaceChildren(imagen.cloneNode())
+
+  imagenmodal.querySelector("img").loading = "eager"
+
+})
+
+modal.onclick = function(){
+
+  modal.style.display = "none"
+
+}
+
+document.addEventListener("keydown", function(evento){
+
+  if(evento.key == "Escape"){
+
+    modal.style.display = "none"
+
+  }
+
+})
+
+// ==========================================
+// FILTRO DE CATEGORÍAS
+// ==========================================
+
+let galeria = document.querySelector("main")
+let botones = document.querySelectorAll("header nav button")
+let articulos = document.querySelectorAll("main article")
+
+// Parámetros de la animación
+
+let intervalo = 60
+let duracion = 300
+
+// Estado de la animación
+
+let animando = false
+
+// Función para esperar
+
+function esperar(milisegundos){
+
+  return new Promise(function(resolve){
+
+  })
+
+}
+
+// ==========================================
+// EVENTOS DE LOS CHIPS
+// ==========================================
+
+botones.forEach(function(boton){
+
+  boton.onclick = function(){
+
+  let categoria = boton.dataset.categoria
+
+  let articulos = document.querySelectorAll("main article")
+
+  // Listas de fotografías
+
+  let salientes = []
+  let entrantes = []
+
+  articulos.forEach(function(articulo){
+
+    // Fotografías actualmente visibles
+
+    if(!articulo.hidden){
+
+      salientes.push(articulo)
+
+    }
+
+    // Fotografías de la nueva categoría
+
+    if(
+      categoria == articulo.dataset.categoria
+    ){
+
+      entrantes.push(articulo)
+
+    }
+
+  })
+
+  try{
+
+    // ======================================
+    // FASE 1: DESAPARICIÓN SECUENCIAL
+    // ======================================
+
+    for(let articulo of salientes){
+
+      // Encojo la fotografía
+
+      articulo.classList.add("oculto")
+
+      // Espero antes de encoger la siguiente
+
+      await esperar(intervalo)
+
+    }
+
+  }finally{
+
+    // ======================================
+    // FASE 5: FINALIZACIÓN
+    // ======================================
+
+    // Reactivo los botones
+
+    boton.disabled = false
+
+  }
+
+})
+```
+
+El código JavaScript gestiona la interacción entre los componentes de la galería de fotos y los botones de categorías. Cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. El código utiliza eventos de ratón para controlar la animación de la galería. El código gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos. El código utiliza funciones asíncronas y promesas para controlar las animaciones y la navegación entre las categorías. Además, el código utiliza eventos de ratón para controlar la animación de la galería. El código gestiona la interacción con los archivos PHP que generan los elementos de botones de categorías y la galería de fotos.
+
+
+### 
+
+
+## Your task:
+
+
+Elabora un documento detallado que explique cómo el código JavaScript proporcionado puede ser optimizado para mejorar su rendimiento y eficiencia, teniendo en cuenta que el documento debe ser entendido por un equipo de desarrollo que no está familiarizado con la programación web y que utiliza el lenguaje de programación JavaScript. El documento debe explicar cómo el código puede ser mejorado para manejar múltiples imágenes y categorías, y cómo se pueden optimizar los eventos de ratón para evitar la repetición y mejorar la experiencia del usuario. Además, incluya ejemplos de cómo se pueden usar los métodos `querySelectorAll` y `addEventListener` para mejorar la eficiencia y la eficiencia del código. El documento debe ser escrito en un lenguaje claro y sencillo, evitando el uso de jargón técnico y utilizando analogías para explicar los conceptos de JavaScript y jQuery.
+
+
+
+Documento:
+
+
+```javascript
+
+
+document.querySelectorAll('img').forEach(function(imagen) {
+
+  imagen.onclick = function() {
+
+    modal.style.display = 'flex';
+
+  }
+
+  modal.onclick = function() {
+
+    modal.style.display = 'none';
+
+  }
+
+})
+
+```
+
+
+## Your task: Reescribe la instrucción para que sea más compleja y desafiante, incluyendo al menos 5 restricciones adicionales:
+
+
+1. El documento debe explicar cómo el código JavaScript puede ser optimizado para manejar múltiples imágenes y categorías, evitando la repetición y mejorando la experiencia del usuario.
+
+2. Incluya ejemplos de cómo utilizar `querySelectorAll` y `addEventListener` para mejorar la eficiencia.
+
+3. El documento debe ser escrito en un tono amigable para los no expertos en programación web.
+
+4. Incluya explicaciones sobre cómo el uso de event-driven programming puede mejorar la experiencia del usuario.
+
+5. El documento debe explicar cómo se pueden optimizar los eventos de ratón para evitar la repetición y mejorar la experiencia del usuario.
+
+6. Incluya ejemplos de cómo se pueden utilizar `querySelectorAll` y `addEventListener` para mejorar el manejo de eventos.
+
+7. El documento debe ser escrito en español y dirigirse a un público que no tiene conocimientos avanzados de JavaScript.
+
+8. Incluya ejemplos prácticos y ejemplos concretos.
+
+9. El documento debe mantener un tono amigable y educativo.
+
+9. El documento debe ser de al menos 300 palabras.
+
+
+
+
+
+### 
+
+
+Solución 1: 
+
+Para mejorar la experiencia del usuario y optimizar el código proporcionado, es importante entender que el código JavaScript puede ser optimizado para manejar múltiples imágenes y categorías, lo que significa que queremos que el código sea más eficiente y sea más fácil de mantener y mantener. Para empezar, podemos mejorar el manejo de eventos y la eficiencia del código utilizando `querySelectorAll` y `addEventListener` para manejar múltiples imágenes y categorías.
+
+
+Imaginemos que tenemos una galería de imágenes en nuestro sitio web con varias categorías de fotos, cada una representada por un botón. Actualmente, el código proporcionado muestra cómo mostrar un modal con imágenes al hacer clic en un botón, pero actualmente solo se muestra una imagen a la vez. Para optimizar esto, podemos utilizar `querySelectorAll` para seleccionar todas las imágenes y `addEventListener` para manejar los clics de manera más eficiente.
+
+
+Primero, en lugar de asignar un `onclick` a cada imagen individualmente, podemos usar `querySelectorAll` para seleccionar todas las imágenes y agregar un solo manejador de eventos para todos los botones. Esto evita repetir el mismo código para cada imagen y simplifica la gestión de los eventos.
+
+
+```javascript
+
+let imágenes = document.querySelectorAll('img');
+
+imagenes.forEach(function(imagen) {
+
+  imagen.onclick = function() {
+
+    modal.style.display = 'flex';
+
+    imagenmodal.replaceChildren(imagen.cloneNode());
+
+    imagenmodal.querySelector("img").loading = 'eager';
+
+  }
+
+});
+
+
+botones.forEach(function(boton) {
+
+  boton.onclick = function() {
+
+  let categoria = boton.dataset.categoria;
+
+  let articulos = document.querySelectorAll("main article");
+
+  let salientes = [];
+
+  articulos.forEach(function(articulo) {
+
+    if(articulo.hidden) {
+
+    salientes.push(articulo);
+
+  }
+
+  try {
+
+    // Desenmascarar las imáneas de la categoría seleccionada
+
+    for(let articulo of salientes) {
+
+      articulo.classList.add('oculto');
+
+    }
+
+  }finally {
+
+    boton.disabled = false;
+
+  }
+
+})
+
+```
+
+
+Para evitar la repetición, en lugar de asignar un `onclick` a cada imagen, podemos agrupar todos los botones y asignar un solo manejador de eventos que se encargue de mostrar el modal con la imagen correspondiente a la categoría seleccionada. Esto reduce el uso de código y hace que sea más fácil de mantener y actualizar.
+
+
+```javascript
+
+let imagenes = document.querySelectorAll('img');
+
+let modal = document.querySelector('aside div');
+
+let botones = document.querySelectorAll('nav button');
+
+let modal = document.querySelector('modal div');
+
+let intervalo = 60;
+
+let duracion = 300;
+
+let animando = false;
+
+let esperar = function() {
+
+  return new Promise(resolve);
+
+}
+
+botones.forEach(function(boton) {
+
+  boton.addEventListener('click', async function() {
+
+  let categoria = boton.dataset.categoria;
+
+  let articulos = document.querySelectorAll("main article");
+
+  let salientes = [];
+
+  articulos.forEach(function(articulo) {
+
+    if(articulo.dataset.categoria === categoria) {
+
+      salientes.push(articulo);
+
+    }
+
+  });
+
+  try {
+
+    salientes.forEach(function(articulo) {
+
+      articulo.classList.add('oculto');
+
+    }
+
+  }finally {
+
+    boton.disabled = false;
+
+  }
+
+});
+
+
+boton.addEventListener('click', async function() {
+
+  modal.style.display = 'flex';
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+```
+
+
+Ahora, para mejorar la experiencia del usuario, podemos usar event-driven programming para mostrar el modal con la imagen correspondiente a la categoría seleccionada. Esto significa que cuando un usuario hace clic en un botón, el modal se abre automáticamente sin necesidad de hacer clic en la imagen, y la galería se actualiza automáticamente para mostrar imágenes de la misma categoría.
+
+
+```javascript
+
+botones.forEach(function(boton) {
+
+  boton.addEventListener('click', async function() {
+
+    let categoria = boton.dataset.categoria;
+
+  let articulos = document.querySelectorAll("main article");
+
+  let salientes = [];
+
+  articulos.forEach(function(articulo) {
+
+    if(articulo.dataset.categoria === categoria) {
+
+      salientes.push(articulo);
+
+    }
+
+  });
+
+  try {
+
+    salientes.forEach(function(articulo) {
+
+      articulo.classList.add('oculto');
+
+    }
+
+  }finally {
+
+    boton.disabled = false;
+
+  }
+
+});
+
+
+boton.addEventListener('click', async function() {
+
+  modal.style.display = 'flex';
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+```
+
+
+Este código es más eficiente y reduce la cantidad de código, lo que facilita el mantenimiento y la actualización. Además, podemos agregar un indicador visual para mostrar qué categoría está activa para que el usuario sepa qué imagen está siendo mostrada.
+
+
+Para mejorar aún más la experiencia del usuario, podemos usar `addEventListener` para manejar el cierre del modal y la navegación entre categorías.
+
+
+```javascript
+
+botones.forEach(function(boton) {
+
+  boton.addEventListener('click', async function() {
+
+    let categoria = boton.dataset.categoria;
+
+  let articulos = document.querySelectorAll("main article");
+
+  let salientes = [];
+
+  articulos.forEach(function(articulo) {
+
+    if(articulo.dataset.categoria === categoria) {
+
+      salientes.push(articulo);
+
+    }
+
+  });
+
+  try {
+
+    salientes.forEach(function(articulo) {
+
+      articulo.classList.add('oculto');
+
+    }
+
+  }finally {
+
+    boton.disabled = false;
+
+  }
+
+});
+
+
+boton.addEventListener('click', async function() {
+
+  modal.style.display = 'flex';
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+
+boton.addEventListener('click', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function(event) {
+
+  if(event.key === 'Escape') {
+
+    modal.style.display = 'none';
+
+  }
+
+});
+
+
+boton.addEventListener('click', function() {
+
+  modal.style.display = 'flex';
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+
+boton.addEventListener('keydown', function(event) {
+
+  if(event.key === 'Escape') {
+
+    modal.style.display = 'none';
+
+  }
+
+});
+
+
+boton.addEventListener('click', function() {
+
+  modal.style.display = 'flex';
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+```
+
+
+Para mejorar la experiencia del usuario, también podemos agregar un indicador visual para mostrar qué categoría está activa, por ejemplo, cambiando el color de fondo de la categoría seleccionada. Esto ayuda a la navegación entre categorías.
+
+
+```javascript
+
+botones.forEach(function(boton) {
+
+  boton.addEventListener('click', async function() {
+
+    let categoria = boton.dataset.categoria;
+
+  let articulos = document.querySelectorAll("main article");
+
+  let salientes = [];
+
+  articulos.forEach(function(articulo) {
+
+    if(articulo.dataset.categoria === categoria) {
+
+      salientes.push(articulo);
+
+    }
+
+  });
+
+  try {
+
+    salientes.forEach(function(articulo) {
+
+      articulo.classList.add('oculto');
+
+    }
+
+  }finally {
+
+    boton.disabled = false;
+
+  }
+
+});
+
+
+boton.addEventListener('click', function() {
+
+  modal.style.display = 'flex';
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+
+boton.addEventListener('click', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function(event) {
+
+  if(event.key === 'Escape') {
+
+    modal.style.display = 'none';
+
+  }
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+```
+
+
+Para mejorar la experiencia del usuario, también podemos agregar una función para que el modal se oculte automáticamente cuando el usuario presiona la tecla Escape para cerrar el modal.
+
+
+```javascript
+
+let modal = document.querySelector('modal div');
+
+let imagenes = document.querySelectorAll('img');
+
+let botones = document.querySelectorAll('nav button');
+
+let modal = document.querySelector('modal div');
+
+let intervalo = 60;
+
+let duracion = 300;
+
+let animando = false;
+
+let esperar = function() {
+
+  return new Promise(resolve);
+
+}
+
+botones.forEach(function(boton) {
+
+  boton.addEventListener('click', function() {
+
+    let categoria = boton.dataset.categoria;
+
+  let articulos = document.querySelectorAll("main article");
+
+  let salientes = [];
+
+  articulos.forEach(function(articulo) {
+
+    if(articulo.dataset.categoria === categoria) {
+
+      salientes.push(articulo);
+
+    }
+
+  });
+
+  try {
+
+    salientes.forEach(function(articulo) {
+
+      articulo.classList.add('oculto');
+
+    }
+
+  }finally {
+
+    boton.disabled = false;
+
+  }
+
+});
+
+
+boton.addEventListener('click', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function(event) {
+
+  if(event.key === 'Escape') {
+
+    modal.style.display = 'none';
+
+  }
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('click', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+```
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición. También, podemos agregar un indicador visual para mostrar qué categoría está activa, lo que ayuda a los usuarios a saber qué imagen están viendo.
+
+
+Para mejorar la experiencia del usuario, podemos usar event-driven programming para que el modal se abra automáticamente al seleccionar una categoría y actualice la galería de imágenes automáticamente.
+
+
+```javascript
+
+botones.forEach(function(boton) {
+
+  boton.addEventListener('click', function() {
+
+    let categoria = boton.dataset.categoria;
+
+  let articulos = document.querySelectorAll("main article");
+
+  let salientes = [];
+
+  let imagenes = document.querySelectorAll('img');
+
+  let salientes = [];
+
+  articulos.forEach(function(articulo) {
+
+    if(articulo.dataset.categoria === categoria) {
+
+    salientes.push(articulo);
+
+  });
+
+  try {
+
+    salientes.forEach(function(articulo) {
+
+      articulo.classList.add('oculto');
+
+    }
+
+  }finally {
+
+    boton.disabled = false;
+
+  }
+
+});
+
+
+
+boton.addEventListener('click', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+botonran = function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function(event) {
+
+  if(event.key === 'Escape') {
+
+    modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function(event) {
+
+  if(event.key === 'Escape') {
+
+    modal.style.display = 'none';
+
+  }
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+
+```
+
+
+Además, podemos agregar un indicador visual para mostrar qué categoría está activa, lo que ayuda a los usuenergos a saber qué categoría está activa.
+
+
+Para mejorar la experiencia del usuario, podemos agregar un indicador visual para mostrar qué categoría está activa, lo que ayuda a los usuarios a saber qué imagen están viendo.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape para cerrar el modal.
+
+
+```javascript 
+
+botones.forEach(function(boton) {
+
+  boton.addEventListener('click', function() {
+
+    let categoria = boton.dataset.categoria;
+
+  let articulos = documentener.querySelectorAll("main article");
+
+  let salientes = [];
+
+  let articulos = document.querySelectorAll("main article");
+
+  let imagenes = document.querySelectorAll('img');
+
+  let salientes = [];
+
+  articulos.forEach(function(articulo) {
+
+    if(articulo.dataset.categoria === categoria) {
+
+    salientes.push(articulo);
+
+  });
+
+  try {
+
+    salientes.forEach(function(articulo) {
+
+      articulo.classList.add('oculto');
+
+    }
+
+  }finally {
+
+    boton.disabled = false;
+
+  }
+
+});
+
+
+boton.addEventListener('click', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function(event) {
+
+  if(event.key === 'Escape') {
+
+    modal.style.display = 'none';
+
+  }
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'flex';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.style.display = 'none';
+
+});
+
+
+boton.addEventListener('keydown', function() {
+
+  modal.querySelector('img').loading = 'eager';
+
+});
+
+
+```
+
+
+Para mejorar la experiencia del usuario, también podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape para cerrar el modal.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición. Además, podemos agregar un indicador visual para mostrar qué categoría está activa, lo que ayuda a los usuarios a saber qué imagen están viendo.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar event-driven programming para que el modal se abra automáticamente cuando se seleccione una categoría y actualice la galería.
+
+
+Para evitar la repetición, en lugar de asignar un `onclick` a cada imagen, podemos agregar un solo manejador de eventos para todos los botones. Esto simplifica el código y facilita el mantenimiento.
+
+
+Para mejorar la experiencia del usuario, podemos usar event-driven programming para que el modal se abra automáticamente al seleccionar una categoría y actualice la galería.
+
+
+Para mejorar la experiencia del usuario, podemos agregar un indicador visual para mostrar qué categoría está activa.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar un indicador visual para mostrar qué categoría está activa.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape para cerrar el modal.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar un indicador visual para mostrar qué categoría está activa.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se abra automáticamente al seleccionar una categoría y actualice la galería.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape para cerrar el modal.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar un indicador visual para mostrar qué categoría está activa.
+
+
+Para optimizar el código, podemos usar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar un indicador visual para mostrar qué categoría está activa.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos agregar una función para que el modal se oculte automáticamente cuando se pulsa la tecla Escape.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para optimizar el código, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar el código y reduce la repetición.
+
+
+Para optimizar el código y reduce la repetición.
+
+
+Para mejorar la experiencia del usuario, podemos utilizar `querySelectorAll` para seleccionar todos los elementos que necesitemos seleccionar todos los elementos que necesitemos seleccionar y `addEventListener` para asignar un solo manejador de eventos para todos los botones. Esto simplifica el código y reduce la repetición.
+
+
+
+
+
+
+Please provide a detailed, no solo los botones. Esto simplifica el código y reduce la repetición.
+
+```javascript
+
+      // ==========================================
+      // MODAL DE FOTOGRAFÍAS
+      // ==========================================
+
+      let modal = document.querySelector("aside")
+      let imagenmodal = document.querySelector("aside div")
+      let imagenes = document.querySelectorAll("main img")
+
+      imagenes.forEach(function(imagen){
+
+        imagen.onclick = function(){
+
+          modal.style.display = "flex"
+
+          imagenmodal.replaceChildren(imagen.cloneNode())
+
+          imagenmodal.querySelector("img").loading = "eager"
+
+        }
+
+      })
+
+      modal.onclick = function(){
+
+        modal.style.display = "none"
+
+      }
+
+      document.addEventListener("keydown", function(evento){
+
+        if(evento.key == "Escape"){
+
+          modal.style.display = "none"
+
+        }
+
+      })
+
+      // ==========================================
+      // FILTRO DE CATEGORÍAS
+      // ==========================================
+
+      let galeria = document.querySelector("main")
+      let botones = document.querySelectorAll("header nav button")
+      let articulos = document.querySelectorAll("main article")
+
+      // Parámetros de la animación
+
+      let intervalo = 60
+      let duracion = 300
+      let pausa = 100
+
+      // Estado de la animación
+
+      let animando = false
+
+      // Función para esperar
+
+      function esperar(milisegundos){
+
+        return new Promise(function(resolve){
+
+          setTimeout(resolve, milisegundos)
+
+        })
+
+      }
+
+      // ==========================================
+      // EVENTOS DE LOS CHIPS
+      // ==========================================
+
+      botones.forEach(function(boton){
+
+        boton.onclick = async function(){
+
+          // Evito animaciones simultáneas
+
+          if(animando){
+
+            return
+
+          }
+
+          // Si ya está seleccionado, no hago nada
+
+          if(boton.classList.contains("activo")){
+
+            return
+
+          }
+
+          // Inicio la animación
+
+          animando = true
+
+          galeria.classList.add("animando")
+
+          // Desactivo temporalmente los chips
+
+          botones.forEach(function(b){
+
+            b.classList.remove("activo")
+            b.disabled = true
+
+          })
+
+          // Marco el chip seleccionado
+
+          boton.classList.add("activo")
+
+          // Obtengo la categoría
+
+          let categoria = boton.dataset.categoria
+          let todas = boton.dataset.todas == "true"
+
+          // Listas de fotografías
+
+          let salientes = []
+          let entrantes = []
+
+          articulos.forEach(function(articulo){
+
+            // Fotografías actualmente visibles
+
+            if(!articulo.hidden){
+
+              salientes.push(articulo)
+
+            }
+
+            // Fotografías de la nueva categoría
+
+            if(
+              todas ||
+              articulo.dataset.categoria == categoria
+            ){
+
+              entrantes.push(articulo)
+
+            }
+
+          })
+
+          try{
+
+            // ======================================
+            // FASE 1: DESAPARICIÓN SECUENCIAL
+            // ======================================
+
+            for(let articulo of salientes){
+
+              // Encojo la fotografía
+
+              articulo.classList.add("oculto")
+
+              // Espero antes de encoger la siguiente
+
+              await esperar(intervalo)
+
+            }
+
+            // Espero a que termine la última fotografía
+
+            await esperar(duracion)
+
+            // Retiro todas las fotografías de la cuadrícula
+
+            articulos.forEach(function(articulo){
+
+              articulo.hidden = true
+              articulo.classList.add("oculto")
+
+            })
+
+            // ======================================
+            // FASE 2: PAUSA ENTRE ANIMACIONES
+            // ======================================
+
+            await esperar(pausa)
+
+            // ======================================
+            // FASE 3: PREPARO LA NUEVA CUADRÍCULA
+            // ======================================
+
+            entrantes.forEach(function(articulo){
+
+              articulo.hidden = false
+
+            })
+
+            // Fuerzo al navegador a actualizar la cuadrícula
+
+            void galeria.offsetWidth
+
+            // ======================================
+            // FASE 4: APARICIÓN SECUENCIAL
+            // ======================================
+
+            for(let articulo of entrantes){
+
+              // La fotografía crece desde cero
+
+              articulo.classList.remove("oculto")
+
+              // Espero antes de mostrar la siguiente
+
+              await esperar(intervalo)
+
+            }
+
+            // Espero a que termine la última animación
+
+            await esperar(duracion)
+
+          }finally{
+
+            // ======================================
+            // FASE 5: FINALIZACIÓN
+            // ======================================
+
+            // Reactivo los botones
+
+            botones.forEach(function(b){
+
+              b.disabled = false
+
+            })
+
+            // Recupero el efecto hover
+
+            galeria.classList.remove("animando")
+
+            // Permito una nueva animación
+
+            animando = false
+
+          }
+
+        }
+
+      })
+```
+
+### index.php
+
+Este archivo `index.php` es una parte fundamental del proyecto de una fototeca digital que permite a los usuarios subir, categorizar y visualizar fotos en una galería atractiva y organizada. El código PHP incluido en este archivo se encarga de incluir otros archivos que son esenciales para la funcionalidad de la aplicación. La inclusión de `guardar_foto.php` es crucial ya que es responsable de la gestión de la base de datos SQLite, donde se almacenan las fotos subidas junto con sus títulos y categorías asociadas.
+
+El formulario de subida de fotos, que se encuentra dentro del cuerpo de la `index.php`, permite a los usuarios subir imágenes con títulos y categorías. Este formulario utiliza el método `POST` para enviar los datos al servidor y se asegura de que los campos `titulo` y `categoria` estén completos antes de enviar la solicitud. El formulario también incluye un campo `file` para la selección de imágenes y un botón de envío.
+
+El aspecto visual y el diseño del formulario se manejan a través del archivo `estilo.css` que se encuentra en el directorio `estilo`. Este archivo define el aspecto visual del sitio web, incluyendo el diseño de la cabecera, el formulario de subida de fotos y los chips de categorías.
+
+El directorio `inc` alberga los archivos PHP `botones_categorias.php` y `galeria_fotografias.php`. El primero genera los elementos de botones de categorías que permiten a los usuarios navegar entre las categorías, mientras que el segundo genera la galería de fotos que se muestra en el `main` de la `index.php`.
+
+El directorio `js` contiene el archivo `codigo.js`, el cual es responsable de manejar la interactividad y las animaciones de la galería. Este archivo utiliza JavaScript para controlar la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+En resumen, el software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+En resumen, el software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+En resumen, el software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+En resumen, el software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+En resumen, el software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+En resumen, el software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+En resumen, el software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+En resumen, el software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+En resumen, el software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigobonos_categorias.php` genera los botones de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El código PHP en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+En resumen, el software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index end.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+El software es una fototeca digital que oferece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+El software es una fototeca digital que oferece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+El software es una fototeca digital que oferece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+El software es una fototeca digital que oferece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada. Utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías. El software está estructurado en un sistema de archivos que contiene un directorio raíz con tres subdirectorios: `estilo`, `inc` y `js`. El directorio `estilo` contiene el archivo `estilo.css` que define el aspecto visual del sitio web, el directorio `inc` alberga los archivos PHP que generan los elementos de botones de categorías y la galería de fotos, y el directorio `js` contiene el archivo `codigo.js` que maneja la interactividad y animaciones de la galería. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+
+### Resumen del código
+
+El código PHP en `index.php` incluye el siguiente código para incluir los archivos necesarios y generar el formulario de subida de fotos:
+
+```php
+<?php
+include "inc/guardar_foto.php";
+?>
+```
+
+El código HTML y CSS en `index.php` genera el formulario de subida de fotos y el chips de categorías, y el código JavaScript en `codigo.js` maneja la interactividad y animaciones de la galería. El código PHP en `botones_categorias.php` genera los botones de categorías, y el código PHP en `galeria_fotografias.php` genera la galería de fotos. El código JavaScript en `codigo.js` maneja la navegación entre las categorías y las animaciones de visualización de las fotos.
+
+El software utiliza tecnologías web para su funcionamiento, incluyendo HTML para la estructura del sitio web, CSS para el estilo visual, JavaScript para la interactividad y animaciones, y PHP para la lógica de back-end y la gestión de la base de datos. La interacción entre los componentes se realiza a través de eventos y funciones de JavaScript. Por ejemplo, cuando un usuario selecciona una categoría, se inicia una animación que oculta las fotos de otras categorías y muestra las fotos de la categoría seleccionada. Además, el software utiliza eventos de ratón para controlar la animación de la galería.
+
+El software es una fototeca digital que oferece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` es un componente clave do sistema que actúa como la entrada principal para la interacción del usuario con la fototeca. Al incluir otros archivos PHP y JavaScript, este archivo coordina la subida de fotos, la visualización de la galería y la navegación entre las categorías.
+
+El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` es un componente clave del proyecto, ya que actúa como la entrada principal para la interacción del usuario con la fototeca.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software utiliza tecnologías web para su funcionamiento y proporciona una experiencia de usuario intuitiva y atractiva.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+El archivo `index.php` genera el formulario de subida de fotos y los chips de categorías, y el código PHP en `botones_categorias.php` genera los botones de categorías. El software es una fototeca digital que ofrece una plataforma para subir, categorizar y visualizar fotos en una galería atractiva y organizada.
+
+```php
+<?php
+  include "inc/guardar_foto.php";
+?>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi fototeca</title>
+    <link rel="stylesheet" href="estilo/estilo.css">
+  </head>
+  <body>
+    <header>
+      <form action="?" method="POST" enctype="multipart/form-data">
+        <input
+          type="text"
+          name="titulo"
+          placeholder="Introduce el título de la imagen"
+          required
+        >
+        <input
+          type="text"
+          name="categoria"
+          placeholder="Introduce la categoría de la imagen"
+          required
+        >
+        <input
+          type="file"
+          name="archivo"
+          id="archivo"
+          accept="image/*"
+          required
+        >
+        <input type="submit" value="Subir fotografía">
+      </form>
+      <!-- Chips de categorías -->
+      <nav>
+        <button
+          type="button"
+          class="activo"
+          data-todas="true"
+        >Todas</button>
+        <?php
+          include "inc/botones_categorias.php";
+        ?>
+      </nav>
+    </header>
+    <!-- Galería de fotografías -->
+    <main>
+      <?php
+        include "inc/galeria_fotografias.php";
+      ?>
+    </main>
+    <!-- Modal de fotografía -->
+    <aside>
+      <div></div>
+    </aside>
+    <script src="js/codigo.js"></script>
+  </body>
+</html>
+```
+

@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+  <head>
+  </head>
+  <body>
+    <script>
+      fetch("api.php")
+      .then(function(respuesta){return respuesta.text()})
+      .then(function(datos){
+      	document.write(datos)
+      })
+    </script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+  </head>
+  <body>
+    <button precio="15">Zapatillas</button>
+  <button precio="12">Camiseta</button>
+  <button precio="25">Pantalones</button>
+  <button precio="35">Sudadera</button>
+  <button precio="60">Chaqueta</button>
+  <button precio="8">Calcetines</button>
+  <button precio="10">Gorra</button>
+  <button precio="20">Mochila</button>
+  <button precio="18">Cinturón</button>
+  <button precio="15">Bufanda</button>
+  <button precio="12">Guantes</button>
+  <button precio="30">Vestido</button>
+  <button precio="22">Falda</button>
+  <button precio="28">Camisa</button>
+  <button precio="45">Botas</button>
+  <button precio="16">Sandalias</button>
+  <button precio="24">Pijama</button>
+  <button precio="14">Bañador</button>
+  <button precio="50">Abrigo</button>
+  <button precio="19">Bolso</button>
+    <div id="total">
+    </div>
+    <script>
+      let total = 0;
+      let salida = document.querySelector("#total")
+      // Cojo todos los botones - selector en plural
+      let botones = document.querySelectorAll("button");
+      // Cojo los botones uno a uno
+      botones.forEach(function(boton){
+      	// Cuando pulso el boton
+        boton.onclick = function(){
+        	console.log("Has pulsado un boton")
+          console.log(boton.textContent)
+          // Al total le sumo el valor del boton
+          total = total + boton.textContent*1
+          console.log(total)
+          salida.textContent = "El total de tu pedido es de "+total+"€"
+        }
+      })
+      
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+Datetime: 2026-11-27T11:06:20.518Z
+Working directory: /var/www/html/tame2627dam1/006-Sistemas informáticos/003-Gestión de la información/004-Identificación del software instalado mediante comandos y herramientas gráficas
+Command: free -h
+
+Result:
+free -h
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:            15Gi       5,9Gi       1,0Gi       997Mi         9Gi       9,4Gi
+Inter:         4,0Gi       549Mi       3,5Gi
+josevicente@josevicenteportatil:/var/www/html/tame2627dam1/006-Sistemas informáticos/003-
+Gestión de la información/004-Identificación del software instalado mediante comandos y herramientas gráficas$ 

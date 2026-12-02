@@ -1,0 +1,26 @@
+Datetime: 2026-11-27T12:30:09.976Z
+Working directory: /var/www/html/tame2627dam1/004-Programación/013-Más Python/001-requests
+Command: python3 001-importo\ requests.py
+
+Result:
+Traceback (most recent call last):
+  File "/var/www/html/tame2627dam1/004-Programación/013-Más Python/001-requests/001-importo requests.py", line 1, in <module>
+    import request
+ModuleNotFoundError: No module named 'request'
+Error in sys.excepthook:
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 228, in partial_apport_excepthook
+    return apport_excepthook(binary, exc_type, exc_obj, exc_tb)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 144, in apport_excepthook
+    os.open(pr_filename, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o640), "wb"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/var/crash/_var_www_html_tame2627dam1_004-Programación_013-Más Python_001-requests_001-importo requests.py.1000.crash'
+
+Original exception was:
+Traceback (most recent call last):
+  File "/var/www/html/tame2627dam1/004-Programación/013-Más Python/001-requests/001-importo requests.py", line 1, in <module>
+    import request
+ModuleNotFoundError: No module named 'request'
+josevicente@josevicenteportatil:/var/www/html/tame2627dam1/004-Programación/013-Más Python/001
+-requests$ 

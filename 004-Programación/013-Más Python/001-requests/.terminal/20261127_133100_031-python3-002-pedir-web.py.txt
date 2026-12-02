@@ -1,0 +1,8 @@
+Datetime: 2026-11-27T12:31:00.031Z
+Working directory: /var/www/html/tame2627dam1/004-Programación/013-Más Python/001-requests
+Command: python3 002-pedir\ web.py
+
+Result:
+<Response [200]>
+josevicente@josevicenteportatil:/var/www/html/tame2627dam1/004-Programación/013-Más Python/001
+-requests$ 

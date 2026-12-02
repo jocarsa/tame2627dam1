@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+  </head>
+  <body>
+    <button class="impar">15</button>
+    <button class="par">45</button>
+    <button class="impar">65</button>
+    <button class="par">34</button>
+    <button class="impar">67</button>
+    <button class="par">24</button>
+    <button class="impar">76</button>
+    <button class="par">56</button>
+    <button class="impar">12</button>
+    <button class="par">67</button>
+    <div id="total">
+    </div>
+    <script>
+      let total = 0;
+      let salida = document.querySelector("#total")
+      // Cojo todos los botones - selector en plural
+      let botones = document.querySelectorAll("button");
+      // Cojo los botones uno a uno
+      botones.forEach(function(boton){
+      	// Cuando pulso el boton
+        boton.onclick = function(){
+        	console.log("Has pulsado un boton")
+          console.log(boton.textContent)
+          // Al total le sumo el valor del boton
+          total = total + boton.textContent*1
+          console.log(total)
+          salida.textContent = "El total de tu pedido es de "+total+"€"
+        }
+      })
+      
+    </script>
+  </body>
+</html>

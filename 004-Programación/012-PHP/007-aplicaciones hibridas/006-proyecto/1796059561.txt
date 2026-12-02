@@ -1,0 +1,1 @@
+[{"producto":"Cintur\u00f3n","precio":18},{"producto":"Pantalones","precio":25},{"producto":"Bufanda","precio":15},{"producto":"Guantes","precio":12},{"producto":"Sudadera","precio":35}]
