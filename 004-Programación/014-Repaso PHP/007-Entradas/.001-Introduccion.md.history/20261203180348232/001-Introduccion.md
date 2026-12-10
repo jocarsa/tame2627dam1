@@ -1,0 +1,1 @@
+si las salidas son la forma en la que el programa se comunica con el humano

@@ -1,0 +1,9 @@
+Los exámenes de segunda evaluación son sobre la segunda semana de febrero.
+
+A continuación voy a indicar la temática de los exámenes y la forma de prepararlos. La metodología de la segunda y tercera evaluación cambia bastante con respecto a la primera. El resumen es: evaluación por proyectos.
+
+Para explicaros el por qué, voy a empezar por el final, pero al final convergeré en aquello que os intresa ahora mismo: resolver correctamente los exámenes de segunda evaluación.
+
+Lo que a mi realmente me interesa es que os coloquéis profesionalmente al finalizar el ciclo. Vosotros pensáis en exámenes - yo pienso en que las empresas os contraten.
+
+La pregunta es: ¿qué quieren y qué no quieren las empresas? (Sobre todo con los ultimos cambios por la IA, que hacen que las empresas estén muy nerviosas)

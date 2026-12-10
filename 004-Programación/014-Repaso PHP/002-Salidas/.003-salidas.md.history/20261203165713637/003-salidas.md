@@ -1,0 +1,1 @@
+Las salidas sirven para que los lenguajes de programación se comuniquen con el ser humano

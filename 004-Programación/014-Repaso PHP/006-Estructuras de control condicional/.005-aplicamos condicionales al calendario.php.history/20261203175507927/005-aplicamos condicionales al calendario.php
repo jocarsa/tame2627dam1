@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <title>Calendario DAM</title>
+    <meta charset="UTF-8">
+    <style>
+      html,body{width:100%;height:100%;padding:0px;margin:0px;}
+      body{display:flex;align-items:center;justify-content:center;}
+      #calendario{width:600px;height:500px;border:4px solid brown;border-top:20px solid brown;
+      display:grid;grid-template-columns:repeat(7,1fr);}
+      #calendario .dia{border:1px solid brown;}
+      #calendario .actual{border:3px solid brown;}
+    </style>
+  </head>
+  <body>
+    <section id="calendario">
+    	<?php
+        for($dia = 1;$dia<=30;$dia++){
+        	if($dia == date('d')){
+          	echo '<div class="dia actual">'.$dia.'</div>';
+          }else{
+          	echo '<div class="dia">'.$dia.'</div>';s
+          }   
+          
+        }
+      ?>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+Los archivos PHP no se pueden abrir directamente en el navegador como los archivos HTML

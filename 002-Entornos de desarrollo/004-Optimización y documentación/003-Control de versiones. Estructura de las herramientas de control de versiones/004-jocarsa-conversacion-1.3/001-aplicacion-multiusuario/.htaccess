@@ -1,0 +1,5 @@
+Options -Indexes
+<FilesMatch "^(conversaciones\.db.*|comun\.php|\.ht.*)$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 403 /\.README\.md\.history(?:/|$)

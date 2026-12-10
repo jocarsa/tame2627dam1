@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <title>Calendario DAM</title>
+    <meta charset="UTF-8">
+    <style>
+      html,body{width:100%;height:100%;padding:0px;margin:0px;}
+      body{display:flex;align-items:center;justify-content:center;}
+      #calendario{width:600px;height:500px;border:4px solid brown;border-top:20px solid brown;
+      display:grid;grid-template-colums:repeat(7,1fr);}
+    </style>
+  </head>
+  <body>
+    <section id="calendario">
+    	<?php
+        for($dia = 1;$dia<=31;$dia++){
+          echo '<div class="dia">'.$dia.'</div>';
+        }
+      ?>
+    </section>
+  </body>
+</html>

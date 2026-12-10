@@ -1,0 +1,7 @@
+Datetime: 2026-12-10T15:35:58.751Z
+Working directory: /var/www/html/tame2627dam1/004-Programación/015-Inteligencia Artificial/001-asistente conversacional
+Command: ollama list
+
+Result:
+josevicente@josevicenteportatil:/var/www/html/tame2627dam1/004-Programación/015-Inteligencia Ar
+tificial/001-asistente conversacional$ 

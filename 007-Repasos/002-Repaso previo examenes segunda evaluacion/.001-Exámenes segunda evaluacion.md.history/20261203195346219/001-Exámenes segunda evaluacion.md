@@ -1,0 +1,3 @@
+Los exámenes de segunda evaluación son sobre la segunda semana de febrero.
+
+A continuación voy a indicar la temática de los exámenes y la forma de prepararlos. La metodología de la segunda y tercera evaluación cambia bastante con respecto a la primera. El resumen es: evaluación por proyectos.

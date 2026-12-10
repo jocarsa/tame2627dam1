@@ -1,0 +1,24 @@
+Los exámenes de segunda evaluación son sobre la segunda semana de febrero.
+
+A continuación voy a indicar la temática de los exámenes y la forma de prepararlos. La metodología de la segunda y tercera evaluación cambia bastante con respecto a la primera. El resumen es: evaluación por proyectos.
+
+Para explicaros el por qué, voy a empezar por el final, pero al final convergeré en aquello que os intresa ahora mismo: resolver correctamente los exámenes de segunda evaluación.
+
+Lo que a mi realmente me interesa es que os coloquéis profesionalmente al finalizar el ciclo. Vosotros pensáis en exámenes - yo pienso en que las empresas os contraten.
+
+La pregunta es: ¿qué quieren y qué no quieren las empresas? (Sobre todo con los ultimos cambios por la IA, que hacen que las empresas estén muy nerviosas)
+
+Las empresas ya no contratan programadores:
+- Para programar
+- PAra gestionar bases de datos
+- PAra hacer webs
+- etc
+¿Por qué? Pues porque ahora eso lo hace la IA. Y lo hace mejor que vosotros. La realidad es que
+1. No podemos competir contra la IA
+2. Pero a la vez los conocimientos de base en programación son el ABC, son lo básico, son la alfabetización
+
+Las contrataciones de juniors están cayendo en picado
+
+Cuales son los factores que sí que contratan las empresas
+- Personas que conozcan la arquitectura de los programas
+- Que sepan diseñar modelos de datos

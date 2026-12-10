@@ -1,0 +1,1 @@
+PHP es un lenguaje standalone

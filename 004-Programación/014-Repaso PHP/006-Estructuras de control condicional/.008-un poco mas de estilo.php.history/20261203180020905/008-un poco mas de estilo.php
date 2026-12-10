@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <title>Calendario DAM</title>
+    <meta charset="UTF-8">
+    <style>
+      html,body{width:100%;height:100%;padding:0px;margin:0px;font-family:ubuntu,sans-serif;}
+      body{display:flex;align-items:center;justify-content:center;flex-direction:column;}
+      #calendario{width:600px;height:500px;border:4px solid brown;border-top:20px solid brown;
+      display:grid;grid-template-columns:repeat(7,1fr);}
+      #calendario .dia{border:1px solid brown;padding:10px;}
+      #calendario .actual{border:5px solid brown;}
+      #fecha{width:600px;height:20px;background:brown;color:white;border:4px solid brown;padding:10px;}
+    </style>
+  </head>
+  <body>
+  	<section id="fecha">
+    	<?php
+      	echo date('Y')." - ".date('m')." - ".date('d');
+      ?>
+    </section>
+    <section id="calendario">
+    	<?php
+        for($dia = 1;$dia<=date('t');$dia++){
+        	if($dia == date('d')){
+          	echo '<div class="dia actual">'.$dia.'</div>';
+          }else{
+          	echo '<div class="dia">'.$dia.'</div>';
+          }   
+        }
+      ?>
+    </section>
+  </body>
+</html>

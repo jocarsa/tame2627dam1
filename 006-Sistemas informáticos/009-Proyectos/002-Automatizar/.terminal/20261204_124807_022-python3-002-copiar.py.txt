@@ -1,0 +1,7 @@
+Datetime: 2026-12-04T11:48:07.022Z
+Working directory: /var/www/html/tame2627dam1/006-Sistemas informáticos/009-Proyectos/002-Automatizar
+Command: python3 002-copiar.py
+
+Result:
+josevicente@josevicenteportatil:/var/www/html/tame2627dam1/006-Sistemas informáticos
+/009-Proyectos/002-Automatizar$ 

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width,initial-scale=1"
+    >
+
+    <title>Mapa curricular y proyectos</title>
+
+    <link rel="stylesheet" href="style.css?v=resiliente2">
+
+    <style>
+        .cell-copy .folder-link,
+        .cell-copy .folder-link:link,
+        .cell-copy .folder-link:visited,
+        .cell-copy .folder-link:hover,
+        .cell-copy .folder-link:active {
+            color: inherit !important;
+            font: inherit !important;
+            font-weight: 700 !important;
+            text-decoration: none !important;
+            border: 0 !important;
+            background: transparent !important;
+        }
+
+        .pair-row > .curriculum-cell {
+            border-radius: 999px 0 0 999px !important;
+        }
+
+        .pair-row > .project-cell {
+            border-radius: 0 999px 999px 0 !important;
+        }
+
+        .pair-node {
+            border-radius: 32px;
+        }
+
+        .pair-node > .pair-row {
+            border-radius: 999px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div>
+        <span class="kicker">
+            JOCARSA · MAPA CURRICULAR
+        </span>
+
+        <h1>Currículo ↔ Ejercicios</h1>
+    </div>
+
+    <div class="selectors"><div><small>Tipo de actividad</small><div class="pills" id="kind"><label class="chip"><input type="checkbox" value="ejercicios"><span>Ejercicios</span></label><label class="chip"><input type="checkbox" value="proyectos"><span>Proyectos</span></label></div></div><div><small>Evaluación</small><div class="pills" id="evaluation"><label class="chip"><input type="checkbox" value="1"><span>1</span></label><label class="chip"><input type="checkbox" value="2"><span>2</span></label><label class="chip"><input type="checkbox" value="3"><span>3</span></label></div></div><span id="mode" role="status">Comprobando…</span><span id="sync" role="status"></span></div><div class="toolbar">
+
+        <input
+            id="search"
+            type="search"
+            placeholder="Buscar carpeta o proyecto…"
+        >
+
+        <button id="overview-toggle" type="button" aria-pressed="false">Resumen de evaluación</button>
+        <button id="expand" type="button">
+            Expandir
+        </button>
+
+        <button id="collapse" type="button">
+            Contraer
+        </button>
+        <button id="mindmap-toggle" type="button" aria-pressed="false">Mapa mental</button>
+        <button id="print-open" type="button">Imprimir / Exportar…</button>
+
+    </div>
+
+</header>
+
+<div class="column-heads">
+    <div>
+        CARPETAS · SUBCARPETAS · CONTENIDOS
+    </div>
+
+    <div>ÚLTIMA MODIFICACIÓN</div>
+
+    <div>
+        EJERCICIOS ASOCIADOS
+    </div>
+</div>
+
+<dialog id="print-dialog" aria-labelledby="print-heading">
+  <form id="print-options" method="dialog">
+    <button class="close" type="button" id="print-close" aria-label="Cerrar">×</button>
+    <h2 id="print-heading">Imprimir o exportar imagen</h2>
+    <div class="print-options-grid">
+      <label><span>Color</span><select name="color"><option value="color">A todo color</option><option value="mono">Blanco y negro</option></select></label>
+      <label><span>Contenido</span><select name="filter"><option value="all">Todas las unidades</option><option value="content">Solo unidades con contenido (archivos recientes o proyecto)</option><option value="date">Solo unidades con archivos desde 01/09/2026</option><option value="project">Solo unidades con proyecto asignado</option></select></label>
+      <label><span>Niveles</span><select name="levels"><option value="3">Todos (1–3)</option><option value="1">Solo nivel 1</option><option value="2">Niveles 1 y 2</option></select></label>
+      <label><span>Orientación sugerida</span><select name="orientation"><option value="landscape">Horizontal</option><option value="portrait">Vertical</option></select></label>
+      <label><span>Densidad</span><select name="density"><option value="normal">Normal</option><option value="compact">Compacta</option></select></label>
+      <label><span>Columnas</span><select name="columns"><option value="all">Carpetas, fechas y proyectos</option><option value="folders-dates">Carpetas y fechas</option><option value="folders-projects">Carpetas y proyectos</option></select></label>
+    </div>
+    <label class="print-check"><input type="checkbox" name="expand" checked> Expandir unidades para imprimir</label>
+    <label class="print-check"><input type="checkbox" name="title" checked> Incluir título y fecha de impresión</label>
+    <div class="print-actions"><button type="button" id="print-cancel">Cancelar</button><button type="button" id="export-png" class="save">Exportar PNG</button><button type="button" id="export-jpg" class="save">Exportar JPG</button><button type="submit" class="save">Imprimir…</button></div>
+  </form>
+</dialog>
+<div id="print-title" aria-hidden="true"><h1>Currículo ↔ Ejercicios</h1><p id="print-generated"></p></div>
+<div id="mindmap-view" aria-label="Mapa mental"></div>
+<section id="evaluation-overview" hidden aria-label="Resumen de evaluación"></section><main id="map">
+    <p id="loading">Cargando currículo…</p>
+</main>
+
+<script src="app.js?v=resiliente2" defer></script>
+
+</body>
+</html>
+
