@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo de Mermaid</title>
+  </head>
+  <body>
+    <pre class="mermaid">
+      <!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Proyecto Intermodular - Diagrama de Gantt</title>
+  </head>
+  <body>
+    <pre class="mermaid">
+      gantt
+        title Proyecto Intermodular 2026-2027
+        dateFormat YYYY-MM-DD
+        axisFormat %d/%m
+        tickInterval 2week
+        excludes weekends
+
+        section Búsqueda de información
+        Identificar empresas representativas                :a1, 2026-09-15, 5d
+        Estructura de las empresas                          :a2, after a1, 5d
+        Características de los departamentos                :a3, after a2, 4d
+        Funciones de cada departamento                     :a4, after a3, 4d
+        Evaluación del volumen de negocio                   :a5, after a4, 4d
+        Estrategia para dar respuesta a las demandas        :a6, after a5, 4d
+        Valoración de recursos humanos y materiales         :a7, after a6, 4d
+        Realización de seguimiento                         :a8, after a7, 3d
+        Desarrollo sostenible                              :a9, after a8, 3d
+        Conexión intermodular                               :a10, after a9, 3d
+
+        section Selección de un servicio o producto
+        Identificar las necesidades                         :b1, 2026-11-09, 3d
+        Plantear posibles soluciones                        :b2, after b1, 3d
+        Información relativa a las soluciones               :b3, after b2, 3d
+        Aspectos innovadores                                :b4, after b3, 3d
+        Estudio de viabilidad técnica                       :b5, after b4, 4d
+        Partes del proyecto                                 :b6, after b5, 3d
+        Recursos materiales y humanos necesarios            :b7, after b6, 3d
+        Realización de presupuestos económicos              :b8, after b7, 3d
+        Documentación para el diseño                        :b9, after b8, 4d
+        Aspectos sobre la calidad del proyecto              :b10, after b9, 2d
+        Presentación en público de las ideas más relevantes :b11, after b10, 2d
+
+        section Propuesta de empresa spin off
+        Temporalización de las secuencias de las actividades :c1, 2027-01-08, 5d
+        Determinación de recursos y logística                :c2, after c1, 5d
+        Permisos y autorizaciones necesarios                 :c3, after c2, 4d
+        Actividades que implican riesgos                     :c4, after c3, 4d
+        Prevención de riesgos laborales                      :c5, after c4, 4d
+        Recursos materiales y humanos de cada actividad      :c6, after c5, 5d
+        Posibles imprevistos                                 :c7, after c6, 4d
+        Documentación necesaria                              :c8, after c7, 4d
+
+        section Relación de unidad de empresa
+        Procedimiento de seguimiento de las actividades      :d1, 2027-03-01, 4d
+        Verificación de la calidad de los resultados         :d2, after d1, 4d
+        Identificación de desviaciones en planificación      :d3, after d2, 4d
+        Información de posibles desviaciones                :d4, after d3, 3d
+        Solución y documentación de las desviaciones         :d5, after d4, 3d
+        Definición y elaboración de documentación            :d6, after d5, 2d
+
+        section Transmisión de información
+        Actitud ordenada y metódica                          :e1, 2027-04-12, 4d
+        Transmisión de información horizontal y vertical     :e2, after e1, 5d
+        Uso de medios informáticos para transmitir información :e3, after e2, 5d
+        Términos técnicos en otros lenguajes del sector       :e4, after e3, 3d
+        Entrega final del proyecto                           :milestone, 2027-05-05, 0d
+    </pre>
+
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+      mermaid.initialize({startOnLoad: true});
+    </script>
+  </body>
+</html>
+    </pre>
+
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+      mermaid.initialize({startOnLoad: true});
+    </script>
+  </body>
+</html>

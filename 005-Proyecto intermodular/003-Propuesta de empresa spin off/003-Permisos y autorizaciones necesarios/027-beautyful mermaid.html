@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo de Beautiful Mermaid</title>
+  </head>
+  <body>
+    <pre class="mermaid">
+      flowchart TD
+        A(CSS) -->|estiliza| B[HTML]
+        B --> C(Javascript)
+        B --> D[PHP]
+        C --> D
+        D <--> E[(SQLite)]
+    </pre>
+
+    <script type="module">
+      import { renderMermaidSVG } from 'https://esm.sh/beautiful-mermaid';
+
+      document.querySelectorAll(".mermaid").forEach(function(elemento){
+        elemento.innerHTML = renderMermaidSVG(elemento.textContent.trim());
+      });
+    </script>
+  </body>
+</html>

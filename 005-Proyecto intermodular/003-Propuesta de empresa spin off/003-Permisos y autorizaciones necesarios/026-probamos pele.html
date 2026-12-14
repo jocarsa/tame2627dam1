@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ejemplo de Mermaid</title>
+  </head>
+  <body>
+    <pre class="mermaid">
+      pie showData
+      	title Distribucion de horas de clases
+        	"0179	Inglés profesional GS":	67
+          "0373	Lenguajes de marcas y sistemas de gestión de información":	100
+          "0483	Sistemas informáticos":	166
+          "0484	Bases de datos":	166
+          "0485	Programación":	266
+          "0487	Entornos de desarrollo":	100
+          "1709	Itinerario personal para la empleabilidad I":	100
+          "0492p	Proyecto intermodular de desarrollo de aplicaciones multiplataforma":	35
+    </pre>
+
+    <script type="module">
+      import { render } from 'https://esm.sh/pele';
+
+      document.querySelectorAll(".mermaid").forEach(function(elemento){
+        let resultado = render(elemento.textContent.trim());
+        elemento.innerHTML = resultado.svg;
+      });
+    </script>
+  </body>
+</html>

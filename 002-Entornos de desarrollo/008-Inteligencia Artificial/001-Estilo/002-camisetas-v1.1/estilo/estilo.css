@@ -1,0 +1,235 @@
+/* Estilos de * */
+*{
+  box-sizing:border-box;
+}
+/* Estilos de html */
+html{
+  scroll-behavior:smooth;
+}
+/* Estilos de body */
+body{
+  margin:0;
+  background:#faf9f6;
+  color:#242421;
+  font:16px system-ui,sans-serif;
+}
+/* Estilos de a */
+a{
+  color:inherit;
+  text-decoration:none;
+}
+/* Estilos de header */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 5%;
+  border-bottom:1px solid #ddd;
+  gap:20px;
+  flex-wrap:wrap;
+  background:white;
+}
+/* Estilos de .brand */
+.brand{
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:-2px;
+}
+/* Estilos de nav,.filters */
+nav,.filters{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+/* Estilos de main */
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:30px 24px 70px;
+  min-height:80vh;
+}
+/* Estilos de .hero */
+.hero{
+  background:#e5e3d9;
+  padding:clamp(30px,8vw,100px);
+  border-radius:8px;
+}
+/* Estilos de .hero h1 */
+.hero h1{
+  font-size:clamp(48px,8vw,100px);
+  line-height:.95;
+  letter-spacing:-.07em;
+  margin:24px 0;
+}
+/* Estilos de h1 */
+h1{
+  font-size:42px;
+  letter-spacing:-.04em;
+}
+/* Estilos de h2 */
+h2{
+  margin-top:35px;
+}
+/* Estilos de small */
+small{
+  color:#666;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+/* Estilos de .grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:22px;
+  margin-top:24px;
+}
+/* Estilos de .product */
+.product{
+  display:block;
+  background:white;
+  padding:15px;
+  border-radius:8px;
+  transition:transform .2s;
+}
+/* Estilos de .product:hover */
+.product:hover{
+  transform:translateY(-4px);
+}
+/* Estilos de .shirt */
+.shirt{
+  width:100%;
+  aspect-ratio:1.15;
+  object-fit:contain;
+  background:#eeede8;
+  border-radius:5px;
+  margin-bottom:12px;
+}
+/* Estilos de .product h3 */
+.product h3{
+  margin:8px 0;
+}
+/* Estilos de .detail */
+.detail{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+/* Estilos de .detail section */
+.detail section{
+  padding:20px;
+}
+/* Estilos de form */
+form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+/* Estilos de form.filters */
+form.filters{
+  flex-direction:row;
+}
+/* Estilos de input,select,textarea,button,.button */
+input,select,textarea,button,.button{
+  font:inherit;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:5px;
+}
+/* Estilos de input,select,textarea */
+input,select,textarea{
+  background:white;
+  max-width:100%;
+}
+/* Estilos de label */
+label{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+/* Estilos de label:has(input[type=checkbox]) */
+label:has(input[type=checkbox]){
+  flex-direction:row;
+}
+/* Estilos de button,.button */
+button,.button{
+  background:#242421;
+  color:white;
+  border:0;
+  cursor:pointer;
+  display:inline-block;
+}
+/* Estilos de button:hover,.button:hover */
+button:hover,.button:hover{
+  background:#555;
+}
+/* Estilos de nav form */
+nav form{
+  display:inline;
+}
+/* Estilos de .line,details,.auth */
+.line,details,.auth{
+  background:white;
+  padding:22px;
+  border:1px solid #e1dfd8;
+  border-radius:8px;
+  margin:12px 0;
+}
+/* Estilos de .line */
+.line{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+/* Estilos de .line input[type=number] */
+.line input[type=number]{
+  width:80px;
+}
+/* Estilos de .auth */
+.auth{
+  max-width:440px;
+  margin:40px auto;
+}
+/* Estilos de summary */
+summary{
+  cursor:pointer;
+  font-weight:bold;
+}
+/* Estilos de details form */
+details form{
+  margin-top:20px;
+}
+/* Estilos de .error */
+.error{
+  background:#ffe5e5;
+  padding:15px;
+  color:#8b2222;
+}
+/* Estilos de footer */
+footer{
+  text-align:center;
+  padding:30px;
+  border-top:1px solid #ddd;
+  color:#666;
+}
+/* Adaptación a pantallas pequeñas */
+@media(max-width:650px){
+  /* Estilos de .detail */
+  .detail{
+    grid-template-columns:1fr;
+  }
+  /* Estilos de nav */
+  nav{
+    font-size:14px;
+  }
+  /* Estilos de .grid */
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  /* Estilos de .product */
+  .product{
+    padding:10px;
+  }
+}
