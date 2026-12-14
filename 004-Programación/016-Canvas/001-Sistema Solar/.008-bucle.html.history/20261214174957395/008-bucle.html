@@ -1,0 +1,19 @@
+
+<!doctype html>
+<html>
+  <head>
+    <style>
+    </style>
+  </head>
+  <body>
+   <script>
+     let temporizador = setTimeout("bucle()",1000) // Dentro de un segundo ejecutame bucle()
+     
+     function bucle(){
+     		
+       clearTimeout(temporizador)									// Ya que has llegado aqui dentro, para el temporizador	
+       temporizador = setTimeout("bucle()",1000)	// Vuelve a llamar al temporizador
+     }
+   </script>
+  </body>
+</html>

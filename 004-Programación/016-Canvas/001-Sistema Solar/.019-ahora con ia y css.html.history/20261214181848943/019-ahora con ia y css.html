@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistema solar</title>
+
+    <style>
+      *{
+        box-sizing:border-box;
+      }
+
+      body{
+        margin:0;
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:30px;
+        font-family:"Segoe UI",Arial,sans-serif;
+        color:white;
+        background:radial-gradient(
+          ellipse at center,
+          #192840,
+          #050810
+        );
+      }
+
+      main{
+        width:650px;
+        max-width:100%;
+        padding:30px;
+        background:rgba(15,23,42,0.7);
+        border:1px solid rgba(255,255,255,0.1);
+        border-radius:24px;
+        box-shadow:0 20px 80px rgba(0,0,0,0.5);
+        backdrop-filter:blur(20px);
+      }
+
+      header{
+        text-align:center;
+        margin-bottom:20px;
+      }
+
+      header span{
+        color:#7dd3fc;
+        font-size:10px;
+        letter-spacing:5px;
+        text-transform:uppercase;
+      }
+
+      h1{
+        font-size:36px;
+        font-weight:300;
+        letter-spacing:4px;
+        margin:10px 0;
+      }
+
+      header p{
+        color:#94a3b8;
+        font-size:13px;
+        margin:0;
+      }
+
+      canvas{
+        display:block;
+        margin:auto;
+        max-width:100%;
+        height:auto;
+        border-radius:50%;
+
+        /* Fondo estrellado */
+        background:
+          radial-gradient(
+            1px 1px at 25px 35px,
+            white,
+            transparent
+          ),
+          radial-gradient(
+            1px 1px at 80px 90px,
+            #aabbee,
+            transparent
+          ),
+          radial-gradient(
+            1px 1px at 130px 40px,
+            #8899bb,
+            transparent
+          ),
+          radial-gradient(
+            1px 1px at 45px 140px,
+            #ccddee,
+            transparent
+          ),
+          radial-gradient(
+            circle,
+            #17243b,
+            #080c17 75%
+          );
+
+        background-size:
+          157px 163px,
+          193px 137px,
+          173px 197px,
+          211px 179px,
+          100% 100%;
+
+        box-shadow:
+          0 0 60px rgba(70,100,255,0.08),
+          inset 0 0 40px rgba(0,0,0,0.3);
+      }
+
+      .leyenda{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+        margin-top:25px;
+        padding-top:25px;
+        border-top:1px solid rgba(255,255,255,0.1);
+      }
+
+      .planeta{
+        display:flex;
+        align-items:center;
+        gap:7px;
+        font-size:12px;
+        color:#cbd5e1;
+        transition:0.3s;
+        cursor:default;
+      }
+
+      .planeta:hover{
+        color:white;
+        transform:translateY(-3px);
+      }
+
+      .punto{
+        width:9px;
+        height:9px;
+        border-radius:50%;
+        background:var(--color);
+        box-shadow:0 0 10px var(--color);
+      }
+
+      footer{
+        text-align:center;
+        margin-top:30px;
+        color:#64748b;
+        font-size:10px;
+        letter-spacing:2px;
+        text-transform:uppercase;
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <main>
+
+      <header>
+        <span>Observatorio astronómico</span>
+        <h1>Sistema solar</h1>
+        <p>Simulación de movimiento orbital</p>
+      </header>
+
+      <canvas></canvas>
+
+      <section class="leyenda">
+
+        <div class="planeta">
+          <div class="punto" style="--color:orange"></div>
+          Mercurio
+        </div>
+
+        <div class="planeta">
+          <div class="punto" style="--color:rgb(255,220,150)"></div>
+          Venus
+        </div>
+
+        <div class="planeta">
+          <div class="punto" style="--color:rgb(50,150,255)"></div>
+          Tierra
+        </div>
+
+        <div class="planeta">
+          <div class="punto" style="--color:rgb(255,100,50)"></div>
+          Marte
+        </div>
+
+        <div class="planeta">
+          <div class="punto" style="--color:rgb(220,180,140)"></div>
+          Júpiter
+        </div>
+
+        <div class="planeta">
+          <div class="punto" style="--color:rgb(230,210,150)"></div>
+          Saturno
+        </div>
+
+        <div class="planeta">
+          <div class="punto" style="--color:rgb(150,230,230)"></div>
+          Urano
+        </div>
+
+        <div class="planeta">
+          <div class="punto" style="--color:rgb(70,100,255)"></div>
+          Neptuno
+        </div>
+
+      </section>
+
+      <footer>
+        HTML · CSS · JavaScript · Canvas
+      </footer>
+
+    </main>
+
+    <script>
+
+      class Planeta{
+        constructor(mi_color,mi_radio,mi_tamano,mis_anillos,mi_angulo,mi_velocidad){
+          this.color = mi_color;
+          this.radio = mi_radio;
+          this.tamano = mi_tamano;
+          this.anillos = mis_anillos;
+          this.angulo = mi_angulo;
+          this.velocidad = mi_velocidad;
+        }
+
+        mueve(){
+          this.angulo += this.velocidad;
+        }
+
+        dibuja(contexto){
+          // Dibujamos la órbita
+          contexto.beginPath();
+          contexto.strokeStyle = "rgba(150,170,200,0.25)";
+          contexto.arc(256,256,this.radio,0,Math.PI*2);
+          contexto.stroke();
+
+          // Dibujamos el planeta
+          contexto.beginPath();
+          contexto.fillStyle = this.color;
+          contexto.arc(
+            256+Math.cos(this.angulo)*this.radio,
+            256+Math.sin(this.angulo)*this.radio,
+            this.tamano,
+            0,
+            Math.PI*2
+          );
+          contexto.fill();
+
+          // Dibujamos los anillos si el planeta los tiene
+          if(this.anillos){
+            contexto.beginPath();
+            contexto.strokeStyle = "rgb(200,180,130)";
+            contexto.ellipse(
+              256+Math.cos(this.angulo)*this.radio,
+              256+Math.sin(this.angulo)*this.radio,
+              18,4,Math.PI/6,0,Math.PI*2
+            );
+            contexto.stroke();
+          }
+        }
+      }
+
+      let lienzo = document.querySelector("canvas");
+      let contexto = lienzo.getContext("2d");
+
+      lienzo.width = 512;
+      lienzo.height = 512;
+
+      let mercurio = new Planeta("orange",44,3,false,Math.random()*Math.PI*2,0.04150);
+      let venus = new Planeta("rgb(255,220,150)",65,5,false,Math.random()*Math.PI*2,0.01625);
+      let tierra = new Planeta("rgb(50,150,255)",88,6,false,Math.random()*Math.PI*2,0.01000);
+      let marte = new Planeta("rgb(255,100,50)",110,4,false,Math.random()*Math.PI*2,0.00531);
+      let jupiter = new Planeta("rgb(220,180,140)",145,13,false,Math.random()*Math.PI*2,0.00084);
+      let saturno = new Planeta("rgb(230,210,150)",180,10,true,Math.random()*Math.PI*2,0.00034);
+      let urano = new Planeta("rgb(150,230,230)",210,7,false,Math.random()*Math.PI*2,0.00012);
+      let neptuno = new Planeta("rgb(70,100,255)",235,7,false,Math.random()*Math.PI*2,0.00006);
+
+      let temporizador = setTimeout(bucle,33);
+
+      function bucle(){
+
+        // Limpiamos el lienzo
+        contexto.clearRect(0,0,512,512);
+
+        // Dibujamos el Sol con resplandor
+        contexto.beginPath();
+        contexto.fillStyle = "white";
+        contexto.shadowColor = "orange";
+        contexto.shadowBlur = 25;
+        contexto.arc(256,256,5,0,Math.PI*2);
+        contexto.fill();
+        contexto.shadowBlur = 0;
+
+        // Dibujamos y movemos los planetas
+        mercurio.dibuja(contexto); mercurio.mueve();
+        venus.dibuja(contexto); venus.mueve();
+        tierra.dibuja(contexto); tierra.mueve();
+        marte.dibuja(contexto); marte.mueve();
+        jupiter.dibuja(contexto); jupiter.mueve();
+        saturno.dibuja(contexto); saturno.mueve();
+        urano.dibuja(contexto); urano.mueve();
+        neptuno.dibuja(contexto); neptuno.mueve();
+
+        clearTimeout(temporizador);
+        temporizador = setTimeout(bucle,33);
+      }
+
+    </script>
+  </body>
+</html>

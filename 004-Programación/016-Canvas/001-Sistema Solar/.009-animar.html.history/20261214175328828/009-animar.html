@@ -1,0 +1,28 @@
+
+<!doctype html>
+<html>
+  <head>
+    <style>
+      div{width:20px;height:20px;background:red;position:absolute;}
+    </style>
+  </head>
+  <body>
+    <div></div>
+   <script>
+     let temporizador = setTimeout("bucle()",1000) // Dentro de un segundo ejecutame bucle()
+     let contenedor = document.querySelector("div")
+     let x = 200;
+     let y = 200;
+     
+     function bucle(){
+       x += (Math.random()-0.5)*10
+       xy += (Math.random()-0.5)*10
+     		console.log("Hola")
+       	contenedor.style.left = x+"px"
+       contenedor.style.top = y+"px"
+       	clearTimeout(temporizador)									// Ya que has llegado aqui dentro, para el temporizador	
+       	temporizador = setTimeout("bucle()",1000)	// Vuelve a llamar al temporizador
+     }
+   </script>
+  </body>
+</html>

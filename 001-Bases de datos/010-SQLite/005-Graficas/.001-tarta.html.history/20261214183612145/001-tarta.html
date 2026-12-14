@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+      canvas{border:1px solid grey;}
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+      let lienzo = document.querySelector("canvas")
+      lienzo.width = 256;
+      lienzo.height = 256;
+      let contexto = lienzo.getContext("2d")
+      // Ahora dibujo porciones de la tarta
+      contexto.beginPath() 				// Ahora empiezo a dibujar
+      contexto.fillStyle = "red" 	// Voy a rellenar  de color rojo
+      contexto.arc(128,128,128,0,2,true)	// Dibujo un queso desde 0 radianes hasta 2 radianes
+      contexto.fill()
+    </script>
+  </body>
+</html>

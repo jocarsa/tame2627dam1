@@ -1,0 +1,138 @@
+
+<!doctype html>
+<html>
+  <head>
+    <style>
+      canvas{border:1px solid grey;background:black;}
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+      
+      class Planeta{
+      	function constructor(mi_color,mi_radio){
+        	this.color = micolor;
+          this.radio = mi_radio
+        }
+      }
+      
+      let lienzo = document.querySelector("canvas"); // Seleccionamos el lienzo
+      let contexto = lienzo.getContext("2d");       // Pintamos en un contexto 2D
+      
+      lienzo.width = 512;                          // Anchura del lienzo
+      lienzo.height = 512;                         // Altura del lienzo
+      
+      // SOL
+      
+      contexto.beginPath();
+      contexto.fillStyle = "white";
+      contexto.arc(256,256,5,0,Math.PI*2);
+      contexto.fill();
+      
+      // MERCURIO
+      
+      contexto.beginPath();
+      contexto.strokeStyle = "grey";
+      contexto.arc(256,256,44,0,Math.PI*2);
+      contexto.stroke();
+      
+      contexto.beginPath();
+      contexto.fillStyle = "rgb(255,200,200)";
+      contexto.arc(256,300,3,0,Math.PI*2);
+      contexto.fill();
+      
+      // VENUS
+      
+      contexto.beginPath();
+      contexto.strokeStyle = "grey";
+      contexto.arc(256,256,65,0,Math.PI*2);
+      contexto.stroke();
+      
+      contexto.beginPath();
+      contexto.fillStyle = "rgb(255,220,150)";
+      contexto.arc(256,321,5,0,Math.PI*2);
+      contexto.fill();
+      
+      // TIERRA
+      
+      contexto.beginPath();
+      contexto.strokeStyle = "grey";
+      contexto.arc(256,256,88,0,Math.PI*2);
+      contexto.stroke();
+      
+      contexto.beginPath();
+      contexto.fillStyle = "rgb(50,150,255)";
+      contexto.arc(256,344,6,0,Math.PI*2);
+      contexto.fill();
+      
+      // MARTE
+      
+      contexto.beginPath();
+      contexto.strokeStyle = "grey";
+      contexto.arc(256,256,110,0,Math.PI*2);
+      contexto.stroke();
+      
+      contexto.beginPath();
+      contexto.fillStyle = "rgb(255,100,50)";
+      contexto.arc(256,366,4,0,Math.PI*2);
+      contexto.fill();
+      
+      // JÚPITER
+      
+      contexto.beginPath();
+      contexto.strokeStyle = "grey";
+      contexto.arc(256,256,145,0,Math.PI*2);
+      contexto.stroke();
+      
+      contexto.beginPath();
+      contexto.fillStyle = "rgb(220,180,140)";
+      contexto.arc(256,401,13,0,Math.PI*2);
+      contexto.fill();
+      
+      // SATURNO
+      
+      contexto.beginPath();
+      contexto.strokeStyle = "grey";
+      contexto.arc(256,256,180,0,Math.PI*2);
+      contexto.stroke();
+      
+      contexto.beginPath();
+      contexto.fillStyle = "rgb(230,210,150)";
+      contexto.arc(256,436,10,0,Math.PI*2);
+      contexto.fill();
+      
+      // ANILLOS DE SATURNO
+      
+      contexto.beginPath();
+      contexto.strokeStyle = "rgb(200,180,130)";
+      contexto.ellipse(256,436,18,4,Math.PI/6,0,Math.PI*2);
+      contexto.stroke();
+      
+      // URANO
+      
+      contexto.beginPath();
+      contexto.strokeStyle = "grey";
+      contexto.arc(256,256,210,0,Math.PI*2);
+      contexto.stroke();
+      
+      contexto.beginPath();
+      contexto.fillStyle = "rgb(150,230,230)";
+      contexto.arc(256,466,7,0,Math.PI*2);
+      contexto.fill();
+      
+      // NEPTUNO
+      
+      contexto.beginPath();
+      contexto.strokeStyle = "grey";
+      contexto.arc(256,256,235,0,Math.PI*2);
+      contexto.stroke();
+      
+      contexto.beginPath();
+      contexto.fillStyle = "rgb(70,100,255)";
+      contexto.arc(256,491,7,0,Math.PI*2);
+      contexto.fill();
+      
+    </script>
+  </body>
+</html>

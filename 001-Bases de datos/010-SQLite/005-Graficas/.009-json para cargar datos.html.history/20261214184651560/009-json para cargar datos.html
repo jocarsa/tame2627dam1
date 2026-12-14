@@ -1,0 +1,83 @@
+
+<!doctype html>
+<html>
+  <head>
+    <style>
+      
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+      let lienzo = document.querySelector("canvas")
+      lienzo.width = 256;
+      lienzo.height = 256;
+      let contexto = lienzo.getContext("2d")
+      let datos = [
+        {"España":50},
+        {"Francia":60},
+        {"Italia":40},
+        {"Austria":70}
+      ]
+
+      // Primera porción de la tarta
+      contexto.beginPath()
+      contexto.fillStyle = "red"
+      contexto.moveTo(128,128)
+      contexto.lineTo(
+        128 + Math.cos(0)*128,
+        128 + Math.sin(0)*128
+      )
+      contexto.arc(128,128,128,0,2)
+      contexto.lineTo(128,128)
+      contexto.fill()
+
+      // Segunda porción de la tarta
+      contexto.beginPath()
+      contexto.fillStyle = "blue"
+      contexto.moveTo(128,128)
+      contexto.lineTo(
+        128 + Math.cos(2)*128,
+        128 + Math.sin(2)*128
+      )
+      contexto.arc(128,128,128,2,3)
+      contexto.lineTo(128,128)
+      contexto.fill()
+
+      // Tercera porción de la tarta
+      contexto.beginPath()
+      contexto.fillStyle = "green"
+      contexto.moveTo(128,128)
+      contexto.lineTo(
+        128 + Math.cos(3)*128,
+        128 + Math.sin(3)*128
+      )
+      contexto.arc(128,128,128,3,Math.PI*2)
+      contexto.lineTo(128,128)
+      contexto.fill()
+      
+      // Le ponemos un centro blanco
+      contexto.beginPath()
+      contexto.fillStyle = "white"
+      contexto.arc(128,128,60,0,Math.PI*2)
+      contexto.fill()
+      
+      // Le ponemos un centro blanco
+      contexto.beginPath()
+      contexto.fillStyle = "grey"
+      contexto.arc(128,128,50,0,Math.PI*2)
+      contexto.fill()
+      
+      // Le pongo un texto en el cntro
+      // Le pongo un texto en el centro
+        contexto.fillStyle = "white"
+        contexto.font = "bold 30px Arial"
+        contexto.textAlign = "center"
+        contexto.textBaseline = "middle"
+        contexto.fillText("50%",128,128)
+      contexto.fillStyle = "white"
+      contexto.fillText("50%",128,128)
+      
+    </script>
+  </body>
+</html>

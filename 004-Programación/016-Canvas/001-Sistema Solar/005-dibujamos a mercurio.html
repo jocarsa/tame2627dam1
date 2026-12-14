@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+      canvas{border:1px solid grey;background:black;}
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+      let lienzo = document.querySelector("canvas");		// Seleccionamos el lienzo
+      let contexto = lienzo.getContext("2d")						// Pintamos en un contexto 2D
+      
+      lienzo.width = 512																// El lienzo tiene anchura de 512 pixeles
+      lienzo.height = 512																// El lienzo tiene altura de 512 pixeles
+      
+      contexto.beginPath()															// Empezamos a pintar
+      contexto.fillStyle = "white"											// Pintamos con relleno blanco
+      contexto.arc(256,256,5,0,Math.PI*2)								// Pintamos un circulo
+      contexto.fill()																		// Finalizamos la pintura rellenando
+      
+      contexto.beginPath()															// Empezamos a pintar
+      contexto.fillStyle = "rgb(255,200,200)"						// Pintamos con relleno blanco
+      contexto.arc(256,300,3,0,Math.PI*2)								// Pintamos un circulo
+      contexto.fill()																		// Finalizamos la pintura rellenando
+      
+      
+    </script>
+  </body>
+</html>

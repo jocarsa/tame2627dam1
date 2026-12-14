@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+      canvas{border:1px solid grey;background:black;}
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+
+      class Planeta{
+        constructor(mi_color,mi_radio,mi_tamano,mis_anillos = false){
+          this.color = mi_color;
+          this.radio = mi_radio;
+          this.tamano = mi_tamano;
+          this.anillos = mis_anillos;
+          this.angulo = mi_angulo;
+          this.velocidad = mi_velocidad;
+        }
+
+        dibuja(contexto){
+          // Dibujamos la órbita
+          contexto.beginPath();
+          contexto.strokeStyle = "grey";
+          contexto.arc(256,256,this.radio,0,Math.PI*2);
+          contexto.stroke();
+
+          // Dibujamos el planeta
+          contexto.beginPath();
+          contexto.fillStyle = this.color;
+          contexto.arc(256,256+this.radio,this.tamano,0,Math.PI*2);
+          contexto.fill();
+
+          // Dibujamos los anillos si el planeta los tiene
+          if(this.anillos){
+            contexto.beginPath();
+            contexto.strokeStyle = "rgb(200,180,130)";
+            contexto.ellipse(
+              256,
+              256+this.radio,
+              18,4,Math.PI/6,0,Math.PI*2
+            );
+            contexto.stroke();
+          }
+        }
+      }
+
+      let lienzo = document.querySelector("canvas");
+      let contexto = lienzo.getContext("2d");
+
+      lienzo.width = 512;
+      lienzo.height = 512;
+
+      // SOL
+
+      contexto.beginPath();
+      contexto.fillStyle = "white";
+      contexto.arc(256,256,5,0,Math.PI*2);
+      contexto.fill();
+
+      let mercurio = new Planeta("orange",44,3);
+      let venus = new Planeta("rgb(255,220,150)",65,5);
+      let tierra = new Planeta("rgb(50,150,255)",88,6);
+      let marte = new Planeta("rgb(255,100,50)",110,4);
+      let jupiter = new Planeta("rgb(220,180,140)",145,13);
+      let saturno = new Planeta("rgb(230,210,150)",180,10,true);
+      let urano = new Planeta("rgb(150,230,230)",210,7);
+      let neptuno = new Planeta("rgb(70,100,255)",235,7);
+      
+
+      let temporizador = setTimeout("bucle()",1000) // Dentro de un segundo ejecutame bucle()
+     
+     function bucle(){
+       contexto.clearRect(0,0,512,512)
+       
+       contexto.beginPath();
+      contexto.fillStyle = "white";
+      contexto.arc(256,256,5,0,Math.PI*2);
+      contexto.fill();
+       
+     		mercurio.dibuja(contexto);
+       	venus.dibuja(contexto);
+       	tierra.dibuja(contexto);
+       	marte.dibuja(contexto);
+       	jupiter.dibuja(contexto);
+       	saturno.dibuja(contexto);
+       	urano.dibuja(contexto);
+       	neptuno.dibuja(contexto);
+       
+       	clearTimeout(temporizador)									// Ya que has llegado aqui dentro, para el temporizador	
+       	temporizador = setTimeout("bucle()",1000)	// Vuelve a llamar al temporizador
+     }
+      
+    </script>
+  </body>
+</html>

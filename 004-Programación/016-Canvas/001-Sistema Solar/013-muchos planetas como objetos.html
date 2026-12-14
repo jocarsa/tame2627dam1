@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+      canvas{border:1px solid grey;background:black;}
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+
+      class Planeta{
+        constructor(mi_color,mi_radio,mi_tamano,mis_anillos = false){
+          this.color = mi_color;
+          this.radio = mi_radio;
+          this.tamano = mi_tamano;
+          this.anillos = mis_anillos;
+        }
+
+        dibuja(contexto){
+          // Dibujamos la órbita
+          contexto.beginPath();
+          contexto.strokeStyle = "grey";
+          contexto.arc(256,256,this.radio,0,Math.PI*2);
+          contexto.stroke();
+
+          // Dibujamos el planeta
+          contexto.beginPath();
+          contexto.fillStyle = this.color;
+          contexto.arc(256,256+this.radio,this.tamano,0,Math.PI*2);
+          contexto.fill();
+
+          // Dibujamos los anillos si el planeta los tiene
+          if(this.anillos){
+            contexto.beginPath();
+            contexto.strokeStyle = "rgb(200,180,130)";
+            contexto.ellipse(
+              256,
+              256+this.radio,
+              18,4,Math.PI/6,0,Math.PI*2
+            );
+            contexto.stroke();
+          }
+        }
+      }
+
+      let lienzo = document.querySelector("canvas");
+      let contexto = lienzo.getContext("2d");
+
+      lienzo.width = 512;
+      lienzo.height = 512;
+
+      // SOL
+
+      contexto.beginPath();
+      contexto.fillStyle = "white";
+      contexto.arc(256,256,5,0,Math.PI*2);
+      contexto.fill();
+
+      // MERCURIO
+
+      let mercurio = new Planeta("orange",44,3);
+      mercurio.dibuja(contexto);
+
+      // VENUS
+
+      let venus = new Planeta("rgb(255,220,150)",65,5);
+      venus.dibuja(contexto);
+
+      // TIERRA
+
+      let tierra = new Planeta("rgb(50,150,255)",88,6);
+      tierra.dibuja(contexto);
+
+      // MARTE
+
+      let marte = new Planeta("rgb(255,100,50)",110,4);
+      marte.dibuja(contexto);
+
+      // JÚPITER
+
+      let jupiter = new Planeta("rgb(220,180,140)",145,13);
+      jupiter.dibuja(contexto);
+
+      // SATURNO
+
+      let saturno = new Planeta("rgb(230,210,150)",180,10,true);
+      saturno.dibuja(contexto);
+
+      // URANO
+
+      let urano = new Planeta("rgb(150,230,230)",210,7);
+      urano.dibuja(contexto);
+
+      // NEPTUNO
+
+      let neptuno = new Planeta("rgb(70,100,255)",235,7);
+      neptuno.dibuja(contexto);
+
+    </script>
+  </body>
+</html>

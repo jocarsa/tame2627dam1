@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+      let lienzo = document.querySelector("canvas")
+      lienzo.width = 256;
+      lienzo.height = 256;
+      let contexto = lienzo.getContext("2d")
+
+      let datos = 
+      	<?php
+          $db = new SQLite3('empresa.db');	// Abro la base de datos
+
+          $resultado = $db->query("SELECT * FROM datos");	
+          $contenido = [];
+          while ($fila = $resultado->fetchArray(SQLITE3_ASSOC)) {
+            $contenido[] = $fila
+          }		
+          echo json_encode($contenido);
+          $db->close();																				// Ahora cierro la base de datos
+        ?>
+     
+
+      // Calculamos la suma de todos los valores
+      let suma = 0;
+      datos.forEach(function(dato){
+        suma += dato.valor
+      })
+
+      // Empezamos en el ángulo cero
+      let angulo_inicio = 0;
+
+      // Dibujamos todas las porciones de la tarta
+      datos.forEach(function(dato){
+
+        // Calculamos el ángulo de la porción
+        let angulo = dato.valor / suma * Math.PI * 2;
+        let angulo_final = angulo_inicio + angulo;
+
+        contexto.beginPath()
+        contexto.fillStyle = dato.color
+        contexto.moveTo(128,128)
+        contexto.lineTo(
+          128 + Math.cos(angulo_inicio)*128,
+          128 + Math.sin(angulo_inicio)*128
+        )
+        contexto.arc(128,128,128,angulo_inicio,angulo_final)
+        contexto.lineTo(128,128)
+        contexto.fill()
+
+        // La siguiente porción empieza donde acaba esta
+        angulo_inicio = angulo_final;
+
+      })
+
+      // Le ponemos un centro blanco
+      contexto.beginPath()
+      contexto.fillStyle = "white"
+      contexto.arc(128,128,60,0,Math.PI*2)
+      contexto.fill()
+
+      // Le ponemos un centro gris
+      contexto.beginPath()
+      contexto.fillStyle = "grey"
+      contexto.arc(128,128,50,0,Math.PI*2)
+      contexto.fill()
+
+      // Le ponemos un texto en el centro
+      contexto.fillStyle = "white"
+      contexto.font = "bold 30px Arial"
+      contexto.textAlign = "center"
+      contexto.textBaseline = "middle"
+      contexto.fillText(suma,128,128)
+
+    </script>
+  </body>
+</html>
