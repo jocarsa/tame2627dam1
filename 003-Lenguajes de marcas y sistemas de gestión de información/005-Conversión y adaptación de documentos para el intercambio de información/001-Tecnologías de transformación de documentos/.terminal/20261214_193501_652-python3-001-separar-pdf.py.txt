@@ -1,0 +1,24 @@
+Datetime: 2026-12-14T18:35:01.652Z
+Working directory: /var/www/html/tame2627dam1/003-Lenguajes de marcas y sistemas de gestión de información/005-Conversión y adaptación de documentos para el intercambio de información/001-Tecnologías de transformación de documentos
+Command: python3 001-separar\ pdf.py
+
+Result:
+Created: paginas/pagina_001.pdf
+Created: paginas/pagina_002.pdf
+Created: paginas/pagina_003.pdf
+Created: paginas/pagina_004.pdf
+Created: paginas/pagina_005.pdf
+Created: paginas/pagina_006.pdf
+Created: paginas/pagina_007.pdf
+Created: paginas/pagina_008.pdf
+Created: paginas/pagina_009.pdf
+Created: paginas/pagina_010.pdf
+Created: paginas/pagina_011.pdf
+Created: paginas/pagina_012.pdf
+Created: paginas/pagina_013.pdf
+Created: paginas/pagina_014.pdf
+Created: paginas/pagina_015.pdf
+Created: paginas/pagina_016.pdf
+Created: paginas/pagina_017.pdf
+josevicente@josevicenteportatil:/var/www/html/tame2627dam1/003-Lenguajes 
+de marcas y sistemas de gestión de información/005-Conversión y adaptación de documentos para el intercambio de información/001-Tecnologías de transformación de documentos$ 

@@ -1,0 +1,25 @@
+Datetime: 2026-12-14T18:36:45.009Z
+Working directory: /var/www/html/tame2627dam1/003-Lenguajes de marcas y sistemas de gestión de información/005-Conversión y adaptación de documentos para el intercambio de información/001-Tecnologías de transformación de documentos
+Command: python3 002-unir\ pdf.py
+
+Result:
+Añadido: pagina_001.pdf
+Añadido: pagina_002.pdf
+Añadido: pagina_003.pdf
+Añadido: pagina_004.pdf
+Añadido: pagina_005.pdf
+Añadido: pagina_006.pdf
+Añadido: pagina_007.pdf
+Añadido: pagina_008.pdf
+Añadido: pagina_009.pdf
+Añadido: pagina_010.pdf
+Añadido: pagina_011.pdf
+Añadido: pagina_012.pdf
+Añadido: pagina_013.pdf
+Añadido: pagina_014.pdf
+Añadido: pagina_015.pdf
+Añadido: pagina_016.pdf
+Añadido: pagina_017.pdf
+PDF unido correctamente
+josevicente@josevicenteportatil:/var/www/html/tame2627dam1/003-Lenguajes 
+de marcas y sistemas de gestión de información/005-Conversión y adaptación de documentos para el intercambio de información/001-Tecnologías de transformación de documentos$ 

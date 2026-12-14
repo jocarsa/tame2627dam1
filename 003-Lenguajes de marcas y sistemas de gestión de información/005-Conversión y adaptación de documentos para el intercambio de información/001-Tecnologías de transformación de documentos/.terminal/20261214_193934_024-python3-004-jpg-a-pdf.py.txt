@@ -1,0 +1,24 @@
+Datetime: 2026-12-14T18:39:34.024Z
+Working directory: /var/www/html/tame2627dam1/003-Lenguajes de marcas y sistemas de gestión de información/005-Conversión y adaptación de documentos para el intercambio de información/001-Tecnologías de transformación de documentos
+Command: python3 004-jpg\ a\ pdf.py
+
+Result:
+Añadido: pagina_001.jpg
+Añadido: pagina_002.jpg
+Añadido: pagina_003.jpg
+Añadido: pagina_004.jpg
+Añadido: pagina_005.jpg
+Añadido: pagina_006.jpg
+Añadido: pagina_007.jpg
+Añadido: pagina_008.jpg
+Añadido: pagina_009.jpg
+Añadido: pagina_010.jpg
+Añadido: pagina_011.jpg
+Añadido: pagina_012.jpg
+Añadido: pagina_013.jpg
+Añadido: pagina_014.jpg
+Añadido: pagina_015.jpg
+Añadido: pagina_016.jpg
+Añadido: pagina_017.jpg
+josevicente@josevicenteportatil:/var/www/html/tame2627dam1/003-Lenguajes 
+de marcas y sistemas de gestión de información/005-Conversión y adaptación de documentos para el intercambio de información/001-Tecnologías de transformación de documentos$ 
